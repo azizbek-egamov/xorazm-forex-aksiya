@@ -156,6 +156,32 @@
   animation: modal-card-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Navbar Target Section Spotlight Blink ("Men shu yerdaman!") */
+@keyframes section-spotlight {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0);
+  }
+  18%,
+  56% {
+    box-shadow:
+      0 0 0 3px rgba(251, 191, 36, 0.9),
+      0 0 44px 8px rgba(220, 38, 38, 0.55),
+      inset 0 0 36px rgba(251, 191, 36, 0.14);
+  }
+  37%,
+  78% {
+    box-shadow:
+      0 0 0 1px rgba(239, 68, 68, 0.35),
+      0 0 14px 0 rgba(220, 38, 38, 0.22);
+  }
+}
+
+.section-flash {
+  border-radius: 1.5rem;
+  animation: section-spotlight 1.5s ease-in-out both;
+}
+
 ::-webkit-scrollbar {
   width: 9px;
 }

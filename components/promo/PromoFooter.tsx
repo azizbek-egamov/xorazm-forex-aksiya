@@ -12,6 +12,7 @@ export default function PromoFooter() {
       className="scroll-mt-20 border-t border-red-500/20 bg-[#0d0507] pb-24 pt-12 text-white sm:pb-12"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div data-spotlight className="rounded-3xl p-2 sm:p-4">
         <div className="grid gap-8 border-b border-white/10 pb-10 md:grid-cols-3">
           <div>
             <div className="flex items-center gap-3">
@@ -118,6 +119,7 @@ export default function PromoFooter() {
         <div className="flex flex-col justify-between gap-3 pt-6 text-xs text-stone-500 sm:flex-row">
           <p>© 2026 Xorazm Forex. Barcha huquqlar himoyalangan.</p>
           <p>Ta’lim va konsultatsiya xizmatlari. Daromad kafolatlanmaydi.</p>
+        </div>
         </div>
       </div>
     </footer>

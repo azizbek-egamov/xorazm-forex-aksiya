@@ -7,6 +7,7 @@ import OrderModal from "./OrderModal"
 
 type PromoContextValue = {
   activeProduct: DeepLinkProduct | null
+  activeSection: string
   highlightedOfferId: string | null
   autoClickingOfferId: string | null
   selectedPropId: string
@@ -29,22 +30,38 @@ export function usePromo() {
 
 export function PromoProvider({ children }: { children: ReactNode }) {
   const [activeProduct, setActiveProduct] = useState<DeepLinkProduct | null>(null)
+  const [activeSection, setActiveSection] = useState<string>("top")
   const [botModalOpen, setBotModalOpen] = useState(false)
   const [highlightedOfferId, setHighlightedOfferId] = useState<string | null>(null)
   const [autoClickingOfferId, setAutoClickingOfferId] = useState<string | null>(null)
   const [selectedPropId, setSelectedPropId] = useState<string>("prop-10000")
 
-  const scrollToSection = useCallback((sectionId: string) => {
-    if (sectionId === "top") {
-      window.scrollTo({ top: 0, behavior: "smooth" })
-      window.history.replaceState(null, "", window.location.pathname)
-      return
-    }
-    const el = document.getElementById(sectionId)
-    if (!el) return
-    el.scrollIntoView({ behavior: "smooth", block: "start" })
-    window.history.replaceState(null, "", `#${sectionId}`)
+  const flashElement = useCallback((el: HTMLElement) => {
+    const target = (el.querySelector("[data-spotlight]") as HTMLElement | null) ?? el
+    target.classList.remove("section-flash")
+    void target.offsetWidth
+    target.classList.add("section-flash")
+    window.setTimeout(() => {
+      target.classList.remove("section-flash")
+    }, 1600)
   }, [])
+
+  const scrollToSection = useCallback(
+    (sectionId: string) => {
+      setActiveSection(sectionId)
+      if (sectionId === "top") {
+        window.scrollTo({ top: 0, behavior: "smooth" })
+        window.history.replaceState(null, "", window.location.pathname)
+        return
+      }
+      const el = document.getElementById(sectionId)
+      if (!el) return
+      el.scrollIntoView({ behavior: "smooth", block: "start" })
+      window.history.replaceState(null, "", `#${sectionId}`)
+      window.setTimeout(() => flashElement(el), 340)
+    },
+    [flashElement],
+  )
 
   const openOffer = useCallback((id: string) => {
     const offer = getOfferById(id)
@@ -114,17 +131,20 @@ export function PromoProvider({ children }: { children: ReactNode }) {
       const timer = window.setTimeout(() => {
         const el = document.getElementById(sectionParam)
         if (el) {
+          setActiveSection(sectionParam)
           el.scrollIntoView({ behavior: "smooth", block: "start" })
+          window.setTimeout(() => flashElement(el), 360)
         }
       }, 220)
       return () => window.clearTimeout(timer)
     }
-  }, [])
+  }, [flashElement])
 
   return (
     <PromoContext.Provider
       value={{
         activeProduct,
+        activeSection,
         highlightedOfferId,
         autoClickingOfferId,
         selectedPropId,

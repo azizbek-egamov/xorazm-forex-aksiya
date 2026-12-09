@@ -28,6 +28,7 @@ export default function PromoPropSection() {
   return (
     <section id="prop-promo" className="scroll-mt-20 py-14 md:py-20">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div data-spotlight className="rounded-3xl p-2 sm:p-4">
         {/* Header */}
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
@@ -248,6 +249,7 @@ export default function PromoPropSection() {
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>

@@ -11,6 +11,7 @@ export default function HolidayCoursesSection() {
   return (
     <section id="course-promo" className="scroll-mt-20 py-14 md:py-20">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div data-spotlight className="rounded-3xl p-2 sm:p-4">
         {/* Section Header */}
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
@@ -166,6 +167,7 @@ export default function HolidayCoursesSection() {
               </div>
             </div>
           ))}
+        </div>
         </div>
       </div>
     </section>

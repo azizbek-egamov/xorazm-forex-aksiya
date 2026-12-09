@@ -16,7 +16,7 @@ const navLinks = [
 
 export default function PromoHeader() {
   const [open, setOpen] = useState(false)
-  const { scrollToSection, openBotModal } = usePromo()
+  const { activeSection, scrollToSection, openBotModal } = usePromo()
 
   const goTo = (id: string) => {
     scrollToSection(id)
@@ -53,13 +53,13 @@ export default function PromoHeader() {
 
         {/* Main Navigation matching brief */}
         <nav className="hidden items-center gap-5 xl:flex" aria-label="Asosiy navigatsiya">
-          {navLinks.map(([label, id], index) => (
+          {navLinks.map(([label, id]) => (
             <button
               key={id}
               type="button"
               onClick={() => goTo(id)}
               className={`relative py-1 text-xs font-bold tracking-wide transition ${
-                index === 0
+                activeSection === id
                   ? "text-amber-300 after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-amber-400"
                   : "text-stone-300 hover:text-amber-300"
               }`}

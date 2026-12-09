@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
     }
 
     const lines = [
-      "🎄 <b>YANGI YIL AKSIYASI — YANGI BUYURTMA</b> 🎁",
+      `🎄 <b>YANGI YIL AKSIYASI — YANGI BUYURTMA</b> 🎁`,
       "",
       `👤 <b>Mijoz:</b> ${escapeHtml(fullName)}`,
       `📞 <b>Telefon:</b> ${escapeHtml(phone)}`,
@@ -58,8 +58,8 @@ export async function POST(request: NextRequest) {
     lines.push(
       "",
       `📅 <b>Vaqt:</b> ${escapeHtml(formatTashkentTime())}`,
-      "🌐 <b>Manba:</b> Xorazm Forex Yangi Yil Aksiyasi sayti",
-      "💳 <b>To‘lov cheki:</b> Quyida biriktirilgan",
+      `🌐 <b>Manba:</b> Xorazm Forex Yangi Yil Aksiyasi sayti`,
+      `💳 <b>To‘lov cheki:</b> Quyida biriktirilgan`,
     )
 
     await sendTelegramHtmlMessage(lines.join("\n"))

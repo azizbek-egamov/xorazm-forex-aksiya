@@ -12,16 +12,17 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Barcha maydonlar to‘ldirilishi shart" }, { status: 400 })
     }
 
-    const text = [
-      "🔥 <b>YANGI YIL AKSIYASI — MIJOZ MUROJAATI</b> 🎄",
-      "",
-      `👤 <b>Ism:</b> ${escapeHtml(name)}`,
-      `📞 <b>Telefon:</b> ${escapeHtml(phone)}`,
-      `💬 <b>Tafsilotlar:</b>\n${escapeHtml(message)}`,
-      "",
-      `📅 <b>Vaqt:</b> ${escapeHtml(formatTashkentTime())}`,
-      "🌐 <b>Manba:</b> Xorazm Forex Yangi Yil Aksiyasi sayti",
-    ].join("\n")
+    const text = `
+🔥 <b>YANGI YIL AKSIYASI — MIJOZ MUROJAATI</b> 🎄
+
+👤 <b>Ism:</b> ${escapeHtml(name)}
+📞 <b>Telefon:</b> ${escapeHtml(phone)}
+💬 <b>Tafsilotlar:</b>
+${escapeHtml(message)}
+
+📅 <b>Vaqt:</b> ${escapeHtml(formatTashkentTime())}
+🌐 <b>Manba:</b> Xorazm Forex Yangi Yil Aksiyasi sayti
+    `.trim()
 
     await sendTelegramHtmlMessage(text)
 

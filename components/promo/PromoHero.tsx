@@ -3,58 +3,93 @@
 import Image from "next/image"
 import {
   ArrowRight,
+  Bot,
   Calendar,
   CheckCircle2,
-  Coins,
   Crown,
   Gift,
   GraduationCap,
   Send,
   Sparkles,
-  Ticket,
   TrendingUp,
-  Trophy,
-  Users,
-  Zap,
 } from "lucide-react"
-import { grandFeaturesBar, grandNewYearStats } from "@/lib/promo-data"
+import { grandFeaturesBar, siteContacts } from "@/lib/promo-data"
 import CountdownTimer from "./CountdownTimer"
 import { usePromo } from "./PromoContext"
 
-const sparkles = [
-  { left: "5%", size: 5, duration: "9s", delay: "0s" },
-  { left: "18%", size: 4, duration: "11s", delay: "2s" },
-  { left: "34%", size: 6, duration: "10s", delay: "4s" },
-  { left: "56%", size: 5, duration: "12s", delay: "1s" },
-  { left: "74%", size: 4, duration: "9.5s", delay: "3s" },
-  { left: "92%", size: 6, duration: "11.5s", delay: "1.5s" },
-]
+function FestivePineTree({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 180 280" fill="none" className={className} aria-hidden="true">
+      {/* Golden Star Top */}
+      <path
+        d="M90 6L96 22H113L99.5 32L104.5 48L90 38L75.5 48L80.5 32L67 22H84L90 6Z"
+        fill="#FBBF24"
+      />
+      <circle cx="90" cy="28" r="22" fill="#FDE68A" fillOpacity="0.22" />
+
+      {/* Layer 1 */}
+      <path d="M90 38L128 92H52L90 38Z" fill="#0F4D2A" />
+      <path d="M90 38L128 92H90V38Z" fill="#0A3A1F" />
+      <path d="M90 38L103 58C95 62 85 62 77 58L90 38Z" fill="#FFFFFF" fillOpacity="0.82" />
+
+      {/* Layer 2 */}
+      <path d="M90 72L146 142H34L90 72Z" fill="#14532D" />
+      <path d="M90 72L146 142H90V72Z" fill="#0C3E21" />
+      <path d="M56 115L70 118L64 127L48 124L56 115Z" fill="#FFFFFF" fillOpacity="0.6" />
+      <path d="M124 115L132 124L116 127L110 118L124 115Z" fill="#FFFFFF" fillOpacity="0.5" />
+
+      {/* Layer 3 */}
+      <path d="M90 112L162 196H18L90 112Z" fill="#166534" />
+      <path d="M90 112L162 196H90V112Z" fill="#0F4D2A" />
+
+      {/* Layer 4 */}
+      <path d="M90 156L174 248H6L90 156Z" fill="#14532D" />
+      <path d="M90 156L174 248H90V156Z" fill="#0A361C" />
+
+      {/* Trunk */}
+      <rect x="78" y="248" width="24" height="26" rx="4" fill="#5C2D0C" />
+
+      {/* Warm Fairy Lights & Ornaments */}
+      <circle cx="80" cy="74" r="5" fill="#EF4444" />
+      <circle cx="104" cy="82" r="4.5" fill="#FBBF24" />
+      <circle cx="68" cy="118" r="5.5" fill="#FBBF24" />
+      <circle cx="94" cy="112" r="4" fill="#FEF3C7" />
+      <circle cx="114" cy="126" r="5.5" fill="#EF4444" />
+      <circle cx="52" cy="168" r="6" fill="#EF4444" />
+      <circle cx="86" cy="164" r="5" fill="#FBBF24" />
+      <circle cx="122" cy="172" r="6" fill="#FBBF24" />
+      <circle cx="72" cy="196" r="4" fill="#FEF3C7" />
+      <circle cx="108" cy="202" r="4.5" fill="#EF4444" />
+      <circle cx="42" cy="224" r="6.5" fill="#FBBF24" />
+      <circle cx="78" cy="228" r="6" fill="#EF4444" />
+      <circle cx="116" cy="224" r="6.5" fill="#EF4444" />
+      <circle cx="144" cy="232" r="5.5" fill="#FBBF24" />
+
+      {/* Soft Glows on fairy lights */}
+      <circle cx="104" cy="82" r="11" fill="#FBBF24" fillOpacity="0.22" />
+      <circle cx="68" cy="118" r="12" fill="#FBBF24" fillOpacity="0.22" />
+      <circle cx="122" cy="172" r="13" fill="#FBBF24" fillOpacity="0.22" />
+      <circle cx="42" cy="224" r="13" fill="#FBBF24" fillOpacity="0.22" />
+    </svg>
+  )
+}
 
 export default function PromoHero() {
   const { scrollToSection, openBotModal } = usePromo()
 
   return (
     <section className="relative overflow-hidden pb-10 pt-20 sm:pt-24">
-      {/* Subtle Golden Sparkles */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        {sparkles.map((dot, idx) => (
-          <span
-            key={idx}
-            className="spark-dot"
-            style={{
-              left: dot.left,
-              width: `${dot.size}px`,
-              height: `${dot.size}px`,
-              animationDuration: dot.duration,
-              animationDelay: dot.delay,
-            }}
-          />
-        ))}
-      </div>
+      {/* Illuminated Festive Pine Trees Framing the Left & Right Edges */}
+      <FestivePineTree className="pointer-events-none absolute -left-16 top-20 z-10 hidden h-[360px] w-[230px] opacity-90 drop-shadow-[0_0_30px_rgba(245,158,11,0.18)] 2xl:block" />
+      <FestivePineTree className="pointer-events-none absolute -right-16 top-20 z-10 hidden h-[360px] w-[230px] opacity-90 drop-shadow-[0_0_30px_rgba(245,158,11,0.18)] 2xl:block" />
 
       <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         {/* TOP HERO BANNER STAGE */}
-        <div className="relative overflow-hidden rounded-3xl border border-amber-400/20 bg-gradient-to-br from-[#19090d] via-[#100609] to-[#1a0a0d] p-5 shadow-2xl sm:p-8 lg:p-10">
+        <div className="relative overflow-hidden rounded-3xl border border-amber-400/25 bg-gradient-to-br from-[#19090d] via-[#100609] to-[#1a0a0d] p-5 shadow-2xl sm:p-8 lg:p-10">
+          {/* Decorative Pine Trees inside Hero corners */}
+          <FestivePineTree className="pointer-events-none absolute -bottom-10 -left-10 z-0 h-56 w-36 opacity-50 sm:h-64 sm:w-44" />
+          <FestivePineTree className="pointer-events-none absolute -bottom-10 -right-8 z-0 h-56 w-36 opacity-55 sm:h-64 sm:w-44" />
+
           {/* Background Blended Prize Visual */}
           <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[62%] lg:block">
             <Image
@@ -74,7 +109,7 @@ export default function PromoHero() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/45 bg-gradient-to-r from-red-950/90 to-amber-950/60 px-4 py-1.5 text-xs font-black uppercase tracking-[0.18em] text-amber-300 shadow-lg">
                 <Sparkles className="h-3.5 w-3.5 text-amber-400" />
-                <span>XF GRAND NEW YEAR</span>
+                <span>🎄 XF GRAND NEW YEAR 🎁</span>
               </div>
 
               <h1 className="font-display mt-4 text-4xl font-black uppercase leading-[1.02] tracking-tight sm:text-5xl lg:text-[56px]">
@@ -112,7 +147,6 @@ export default function PromoHero() {
 
             {/* Right Grand Finale Box */}
             <div className="lg:ml-auto lg:max-w-xs">
-              {/* Mobile Hero Visual */}
               <div className="relative mb-5 h-48 w-full overflow-hidden rounded-2xl border border-amber-400/25 lg:hidden">
                 <Image
                   src="/images/grand-hero-visual.jpg"
@@ -156,8 +190,8 @@ export default function PromoHero() {
           </div>
         </div>
 
-        {/* 7 HORIZONTAL FEATURE PILLS (Matching Mockup Strip) */}
-        <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+        {/* 6 HORIZONTAL FEATURE PILLS */}
+        <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
           {grandFeaturesBar.map((item) => (
             <button
               key={item.title}
@@ -171,9 +205,9 @@ export default function PromoHero() {
           ))}
         </div>
 
-        {/* 3 BIG OPPORTUNITY CARDS (01. XF Academy | 02. PROPTRADING.UZ 1+1 | 03. XF Grand New Year) */}
+        {/* 3 BIG OPPORTUNITY CARDS */}
         <div className="mt-5 grid gap-4 lg:grid-cols-3">
-          {/* 01. XF Academy — O'qish */}
+          {/* 01. XF Academy */}
           <div className="gala-card flex flex-col justify-between rounded-2xl p-5">
             <div>
               <div className="flex items-start justify-between gap-2">
@@ -225,7 +259,7 @@ export default function PromoHero() {
             </button>
           </div>
 
-          {/* 02. PROPTRADING.UZ — 1+1 Aksiya */}
+          {/* 02. PROPTRADING.UZ — 1+1 */}
           <div className="gala-card flex flex-col justify-between rounded-2xl p-5">
             <div>
               <div className="flex items-start justify-between gap-2">
@@ -246,7 +280,6 @@ export default function PromoHero() {
                 </span>
               </div>
 
-              {/* 1 + 1 Visual Highlight */}
               <div className="mt-4 flex items-center gap-2">
                 <div className="flex-1 rounded-xl border border-white/15 bg-black/40 p-3 text-center">
                   <strong className="block text-xs font-black text-white">1 ta Imtihonli</strong>
@@ -280,7 +313,7 @@ export default function PromoHero() {
             </button>
           </div>
 
-          {/* 03. XF Grand New Year — Traffic & Giveaway */}
+          {/* 03. XF Grand New Year */}
           <div className="gala-card flex flex-col justify-between rounded-2xl p-5">
             <div>
               <div className="flex items-start justify-between gap-2">
@@ -296,17 +329,17 @@ export default function PromoHero() {
                     <p className="text-[11px] text-stone-400">Tapalka • Faollik • Leaderboard • Random</p>
                   </div>
                 </div>
-                <span className="shrink-0 rounded-full bg-red-600 px-2.5 py-1 text-[10px] font-black text-white">
-                  Super o‘yin!
+                <span className="shrink-0 rounded-full border border-amber-400/50 bg-amber-400/15 px-2.5 py-1 text-[10px] font-black text-amber-300">
+                  Bot tez kunda
                 </span>
               </div>
 
               <ul className="mt-4 space-y-2 text-xs font-bold text-stone-200">
                 {[
                   "Tap qilib Coin yig‘ing & Daily Tickets oling",
-                  "Do‘stlaringizni taklif qiling (Referral Leaderboard)",
-                  "Alpari Corner hamkorlik moduli & Trading Leaderboard",
-                  "Kunlik Random va 31-dekabr TOP sovg‘alarini yuting!",
+                  "Do‘stlaringizni taklif qiling (Referral)",
+                  "Alpari Corner hamkorlik moduli & Trading reyting",
+                  "Kunlik Random va 31-dekabr sovg‘alarini yuting!",
                 ].map((line) => (
                   <li key={line} className="flex items-start gap-2">
                     <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
@@ -327,45 +360,38 @@ export default function PromoHero() {
           </div>
         </div>
 
-        {/* COUNTDOWN + LIVE STATS ROW (Matching Mockup Bottom Row) */}
+        {/* COUNTDOWN + HONEST BOT LAUNCH CARD (No fake live stats!) */}
         <div className="mt-5 grid gap-4 lg:grid-cols-[.95fr_1.45fr]">
           <CountdownTimer variant="gala" />
 
-          <div className="gala-card flex flex-col justify-center rounded-2xl p-5">
-            <div className="flex items-center gap-2.5">
-              <span className="text-xs font-black uppercase tracking-wider text-white">Aksiya statistikasi</span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-black text-emerald-400">
-                <span className="h-1.5 w-1.5 animate-ping rounded-full bg-emerald-400" />
-                LIVE
+          <div className="gala-card-gold flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-3.5">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amber-400/40 bg-amber-400/15 text-amber-300">
+                <Bot className="h-6 w-6" />
               </span>
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/10 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-300">
+                  Hozircha ishlab chiqilmoqda
+                </span>
+                <h3 className="font-display mt-1.5 text-base font-black text-white sm:text-lg">
+                  Grand New Year Telegram Bot tez kunda ishga tushadi!
+                </h3>
+                <p className="mt-1 text-xs leading-5 text-stone-300">
+                  Bot ochilishi bilan jonli statistika, biletlar va reyting avtomatik ishga tushadi. E’lonni o‘tkazib
+                  yubormaslik uchun kanalimizga qo‘shiling.
+                </p>
+              </div>
             </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {grandNewYearStats.map((stat) => {
-                const Icon =
-                  stat.key === "users"
-                    ? Users
-                    : stat.key === "coins"
-                      ? Coins
-                      : stat.key === "tickets"
-                        ? Ticket
-                        : Zap
-                return (
-                  <div
-                    key={stat.label}
-                    className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-black/30 px-3 py-2.5"
-                  >
-                    <Icon className="h-5 w-5 shrink-0 text-amber-400" />
-                    <div className="min-w-0">
-                      <strong className="font-display block truncate text-base font-black text-white sm:text-lg">
-                        {stat.value}
-                      </strong>
-                      <span className="block truncate text-[11px] font-semibold text-stone-400">{stat.label}</span>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
+            <a
+              href={siteContacts.telegramChannel}
+              target="_blank"
+              rel="noreferrer"
+              className="ruby-btn inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-xs font-black transition"
+            >
+              <Send className="h-3.5 w-3.5" />
+              <span>@thexorazmforex</span>
+            </a>
           </div>
         </div>
       </div>

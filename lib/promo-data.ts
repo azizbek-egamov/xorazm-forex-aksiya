@@ -1,53 +1,19 @@
 export const PROMO_END_ISO = "2026-12-31T12:00:00+05:00"
 export const PROP_SERVICE_FEE = 200_000
 
-export const grandNewYearStats = [
-  { value: "5 248", label: "Ishtirokchilar", key: "users" },
-  { value: "12.6 mln", label: "Yig‘ilgan Coin", key: "coins" },
-  { value: "48 320", label: "Biletlar", key: "tickets" },
-  { value: "13.4 mlrd so‘m", label: "Savdo aylanmasi", key: "volume" },
-] as const
-
-export const grandPrizes = [
-  { title: 'Smart TV 55"', count: "1 ta", tag: "Grand Prize", icon: "tv" },
-  { title: 'Mini TV 32"', count: "3 ta", tag: "Top sovg‘a", icon: "tv-sm" },
-  { title: "Smartfon", count: "5 ta", tag: "Flagman", icon: "phone" },
-  { title: "Smartwatch", count: "10 ta", tag: "Aksessuar", icon: "watch" },
-  { title: "Naushnik", count: "10 ta", tag: "Audio", icon: "headphones" },
-  { title: "Prop hisob (1+1)", count: "20 ta", tag: "Kapital", icon: "prop" },
-  { title: "XF Academy kurslari", count: "50 ta", tag: "Ta’lim", icon: "academy" },
-] as const
-
 export const grandFeaturesBar = [
   { title: "Tap & Earn", sub: "Coin yig‘ing", target: "grand-new-year" },
   { title: "Har kunlik bilet", sub: "Daily Tickets", target: "grand-new-year" },
-  { title: "Reytinglar", sub: "Trading & Referral", target: "rankings" },
   { title: "Alpari Corner", sub: "Hamkorlik moduli", target: "brokers" },
   { title: "Do‘st taklif qiling", sub: "Referral bonus", target: "grand-new-year" },
-  { title: "Kunlik Giveaway", sub: "Random yutuqlar", target: "prizes" },
-  { title: "31-dekabr Finale", sub: "Real sovg‘alar", target: "prizes" },
+  { title: "Kunlik Giveaway", sub: "Random yutuqlar", target: "grand-new-year" },
+  { title: "31-dekabr Finale", sub: "Real sovg‘alar", target: "grand-new-year" },
 ] as const
 
 export const academyTracks = [
   { name: "START", mode: "Offline / Online", note: "0 dan tizimli baza va risk menejment" },
   { name: "ZETA", mode: "To‘liq paket", note: "START + PRO modul + robotlar + $100 depozit" },
   { name: "PRO", mode: "Individual", note: "Katta ustoz bilan yakkama-yakka + $500 depozit" },
-] as const
-
-export const tradingLeaderboard = [
-  { rank: 1, name: "Sultonbek R.", score: "42 850 Coin", reward: 'Smart TV 55" nomzod' },
-  { rank: 2, name: "Javohir M.", score: "38 410 Coin", reward: "Smartfon nomzod" },
-  { rank: 3, name: "Sherzod K.", score: "34 900 Coin", reward: "Smartfon nomzod" },
-  { rank: 4, name: "Durdona A.", score: "29 120 Coin", reward: "Prop 1+1 nomzod" },
-  { rank: 5, name: "Azizbek T.", score: "25 640 Coin", reward: "Smartwatch nomzod" },
-] as const
-
-export const referralLeaderboard = [
-  { rank: 1, name: "Quvondiq S.", invites: "148 do‘st", tickets: "296 bilet" },
-  { rank: 2, name: "Dilshod X.", invites: "119 do‘st", tickets: "238 bilet" },
-  { rank: 3, name: "Ruxshona B.", invites: "94 do‘st", tickets: "188 bilet" },
-  { rank: 4, name: "Farrux O.", invites: "81 do‘st", tickets: "162 bilet" },
-  { rank: 5, name: "Timur N.", invites: "73 do‘st", tickets: "146 bilet" },
 ] as const
 
 export type CoursePromo = {

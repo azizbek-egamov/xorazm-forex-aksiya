@@ -11,8 +11,7 @@ const navLinks = [
   ["Prop 1+1", "prop-promo"],
   ["Grand New Year", "grand-new-year"],
   ["Brokerlar", "brokers"],
-  ["Reytinglar", "rankings"],
-  ["Sovg‘alar", "prizes"],
+  ["Aloqa", "contact"],
 ] as const
 
 export default function PromoHeader() {

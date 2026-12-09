@@ -7,10 +7,12 @@ import SectionShareButton from "./SectionShareButton"
 
 export default function PromoFooter() {
   return (
-    <footer id="contact" className="scroll-mt-24 border-t border-red-900/20 bg-red-950 pb-24 pt-12 text-white sm:pb-12">
+    <footer
+      id="contact"
+      className="scroll-mt-20 border-t border-red-500/20 bg-[#0d0507] pb-24 pt-12 text-white sm:pb-12"
+    >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <div className="grid gap-8 border-b border-white/15 pb-10 md:grid-cols-3">
-          {/* Brand */}
+        <div className="grid gap-8 border-b border-white/10 pb-10 md:grid-cols-3">
           <div>
             <div className="flex items-center gap-3">
               <Image
@@ -21,32 +23,31 @@ export default function PromoFooter() {
                 className="h-11 w-11 rounded-lg bg-white object-contain p-1"
               />
               <div>
-                <strong className="block text-base font-black">XORAZM FOREX</strong>
-                <span className="text-xs font-bold uppercase tracking-widest text-amber-300">
-                  Yangi Yil Aksiyasi 2026
+                <strong className="font-display block text-base font-black text-white">XORAZM FOREX</strong>
+                <span className="text-xs font-bold uppercase tracking-widest text-amber-400">
+                  XF Grand New Year 2026
                 </span>
               </div>
             </div>
-            <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-red-100/80">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+            <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-stone-400">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
               <span>{siteContacts.address}</span>
             </p>
-            <p className="mt-1.5 flex items-center gap-2 text-xs text-red-100/80">
-              <Clock3 className="h-4 w-4 shrink-0 text-amber-300" />
+            <p className="mt-1.5 flex items-center gap-2 text-xs text-stone-400">
+              <Clock3 className="h-4 w-4 shrink-0 text-amber-400" />
               <span>{siteContacts.workHours}</span>
             </p>
           </div>
 
-          {/* Direct Phones */}
           <div>
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-black uppercase tracking-wider text-white">Tezkor aloqa</h3>
-              <SectionShareButton sectionId="contact" label="Havola" />
+              <h3 className="text-xs font-black uppercase tracking-wider text-amber-300">Tezkor aloqa</h3>
+              <SectionShareButton sectionId="contact" />
             </div>
             <div className="mt-4 space-y-2.5">
               <a
                 href={`tel:${siteContacts.propManagerPhone.raw}`}
-                className="flex items-center justify-between rounded-xl bg-red-800/80 px-4 py-2.5 text-sm font-black text-amber-300 transition hover:bg-red-700"
+                className="flex items-center justify-between rounded-xl border border-amber-400/35 bg-amber-400/10 px-4 py-2.5 text-sm font-black text-amber-300 transition hover:bg-amber-400/20"
               >
                 <span className="flex items-center gap-2">
                   <Phone className="h-4 w-4" />
@@ -58,26 +59,25 @@ export default function PromoFooter() {
                 <a
                   key={phone.number}
                   href={`tel:${phone.raw}`}
-                  className="flex items-center justify-between rounded-xl border border-white/15 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/10"
+                  className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-bold text-stone-200 transition hover:border-amber-400/40 hover:text-white"
                 >
                   <span className="flex items-center gap-2">
-                    <Phone className="h-3.5 w-3.5 text-red-300" />
+                    <Phone className="h-3.5 w-3.5 text-amber-400" />
                     {phone.number}
                   </span>
-                  <span className="text-[10px] text-red-200">Ofis</span>
+                  <span className="text-[10px] text-stone-400">Ofis</span>
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Socials & Admin */}
           <div>
-            <h3 className="text-sm font-black uppercase tracking-wider text-white">Telegram va ijtimoiy tarmoqlar</h3>
+            <h3 className="text-xs font-black uppercase tracking-wider text-amber-300">Telegram &amp; Ijtimoiy tarmoqlar</h3>
             <a
               href={siteContacts.telegramAdmin}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-black text-red-800 transition hover:bg-amber-300 hover:text-slate-950"
+              className="gold-btn mt-4 flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-black transition"
             >
               <Send className="h-4 w-4" />
               <span>Telegram Admin: @iamvaisov</span>
@@ -89,7 +89,7 @@ export default function PromoFooter() {
                 href={siteContacts.instagram}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-xl border border-white/20 p-3 text-red-100 transition hover:bg-white hover:text-red-900"
+                className="rounded-xl border border-white/15 bg-white/5 p-3 text-stone-300 transition hover:border-amber-400 hover:text-amber-300"
               >
                 <Instagram className="h-4 w-4" />
               </a>
@@ -98,7 +98,7 @@ export default function PromoFooter() {
                 href={siteContacts.telegramChannel}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-xl border border-white/20 p-3 text-red-100 transition hover:bg-white hover:text-red-900"
+                className="rounded-xl border border-white/15 bg-white/5 p-3 text-stone-300 transition hover:border-amber-400 hover:text-amber-300"
               >
                 <Send className="h-4 w-4" />
               </a>
@@ -107,7 +107,7 @@ export default function PromoFooter() {
                 href={siteContacts.youtube}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-xl border border-white/20 p-3 text-red-100 transition hover:bg-white hover:text-red-900"
+                className="rounded-xl border border-white/15 bg-white/5 p-3 text-stone-300 transition hover:border-amber-400 hover:text-amber-300"
               >
                 <Youtube className="h-4 w-4" />
               </a>
@@ -115,7 +115,7 @@ export default function PromoFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-3 pt-6 text-xs text-red-100/70 sm:flex-row">
+        <div className="flex flex-col justify-between gap-3 pt-6 text-xs text-stone-500 sm:flex-row">
           <p>© 2026 Xorazm Forex. Barcha huquqlar himoyalangan.</p>
           <p>Ta’lim va konsultatsiya xizmatlari. Daromad kafolatlanmaydi.</p>
         </div>

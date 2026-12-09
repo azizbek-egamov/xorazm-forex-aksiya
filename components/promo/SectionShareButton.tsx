@@ -4,7 +4,13 @@ import { useState } from "react"
 import { Check, Link2 } from "lucide-react"
 import { copyTextSafely } from "@/lib/clipboard"
 
-export default function SectionShareButton({ sectionId, label = "Havolani nusxalash" }: { sectionId: string; label?: string }) {
+export default function SectionShareButton({
+  sectionId,
+  label = "Havola",
+}: {
+  sectionId: string
+  label?: string
+}) {
   const [copied, setCopied] = useState(false)
 
   const handleCopy = async () => {
@@ -24,12 +30,12 @@ export default function SectionShareButton({ sectionId, label = "Havolani nusxal
       title={`#${sectionId} bo‘limi havolasini nusxalash`}
       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold transition ${
         copied
-          ? "border-red-600 bg-red-700 text-white"
-          : "border-slate-200 bg-white text-slate-600 hover:border-red-300 hover:text-red-700"
+          ? "border-amber-400 bg-amber-400 text-stone-950"
+          : "border-white/15 bg-white/5 text-stone-300 hover:border-amber-400/50 hover:text-amber-300"
       }`}
     >
       {copied ? <Check className="h-3 w-3" /> : <Link2 className="h-3 w-3" />}
-      <span>{copied ? "Bo‘lim havolasi nusxalandi!" : label}</span>
+      <span>{copied ? "Nusxalandi!" : label}</span>
     </button>
   )
 }

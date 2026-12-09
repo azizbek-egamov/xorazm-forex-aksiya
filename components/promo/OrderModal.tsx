@@ -140,7 +140,7 @@ export default function OrderModal({ product, onClose }: Props) {
     const body = new FormData()
     body.append(
       "courseName",
-      `${product.kind === "prop" ? "1+1 PROP AKSIYA" : "YANGI YIL KURSI"}: ${product.title}${product.subtitle ? ` — ${product.subtitle}` : ""}`,
+      `${product.kind === "prop" ? "1+1 PROP AKSIYA" : "XF ACADEMY AKSIYA"}: ${product.title}${product.subtitle ? ` — ${product.subtitle}` : ""}`,
     )
     body.append("coursePrice", `${formatPrice(total)} (${cards[card].label})`)
     body.append("giftText", product.giftText)
@@ -188,24 +188,25 @@ export default function OrderModal({ product, onClose }: Props) {
 
   return (
     <div
-      className="modal-backdrop fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-3 backdrop-blur-sm"
+      className="modal-backdrop fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-3 backdrop-blur-md"
       onMouseDown={(event) => event.target === event.currentTarget && onClose()}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="order-title"
-        className="modal-card max-h-[94vh] w-full max-w-xl overflow-y-auto rounded-3xl bg-white shadow-2xl"
+        className="modal-card gala-card max-h-[94vh] w-full max-w-xl overflow-y-auto rounded-3xl text-white"
       >
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-slate-200 bg-white/95 px-5 py-4 backdrop-blur md:px-7">
+        {/* Header with Icon-Only Copy Link + Close */}
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-white/10 bg-[#180a0e]/95 px-5 py-4 backdrop-blur md:px-7">
           <div>
-            <p className="mb-1 text-xs font-black uppercase tracking-[0.18em] text-red-700">
-              Yangi yil aksiyasini band qilish
+            <p className="mb-1 text-[11px] font-black uppercase tracking-[0.18em] text-amber-400">
+              XF Grand New Year — Rasmiylashtirish
             </p>
-            <h2 id="order-title" className="text-xl font-black text-slate-950 md:text-2xl">
+            <h2 id="order-title" className="font-display text-xl font-black text-white md:text-2xl">
               {product.title}
             </h2>
-            {product.subtitle && <p className="mt-1 text-sm text-slate-500">{product.subtitle}</p>}
+            {product.subtitle && <p className="mt-1 text-xs text-stone-400">{product.subtitle}</p>}
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <button
@@ -215,8 +216,8 @@ export default function OrderModal({ product, onClose }: Props) {
               aria-label="Ssilkani nusxalash"
               className={`rounded-full border p-2 transition ${
                 copiedLink
-                  ? "border-red-700 bg-red-700 text-white"
-                  : "border-slate-200 text-slate-500 hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+                  ? "border-amber-400 bg-amber-400 text-stone-950"
+                  : "border-white/15 bg-white/5 text-stone-300 hover:border-amber-400/50 hover:text-amber-300"
               }`}
             >
               {copiedLink ? <Check className="h-5 w-5" /> : <Link2 className="h-5 w-5" />}
@@ -225,7 +226,7 @@ export default function OrderModal({ product, onClose }: Props) {
               type="button"
               onClick={onClose}
               aria-label="Oynani yopish"
-              className="rounded-full border border-slate-200 p-2 text-slate-500 transition hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+              className="rounded-full border border-white/15 bg-white/5 p-2 text-stone-300 transition hover:border-red-500/60 hover:bg-red-600/20 hover:text-white"
             >
               <X className="h-5 w-5" />
             </button>
@@ -234,21 +235,21 @@ export default function OrderModal({ product, onClose }: Props) {
 
         {step === "success" ? (
           <div className="px-6 py-12 text-center md:px-10">
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-red-200 bg-red-50 text-red-700">
+            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-amber-400/40 bg-amber-400/15 text-amber-300">
               <Check className="h-8 w-8" />
             </div>
-            <h3 className="text-2xl font-black text-slate-950">Buyurtmangiz qabul qilindi!</h3>
-            <p className="mx-auto mt-2 max-w-sm text-sm text-slate-600">
+            <h3 className="font-display text-2xl font-black text-white">Buyurtmangiz qabul qilindi!</h3>
+            <p className="mx-auto mt-2 max-w-sm text-sm text-stone-300">
               Menejerimiz ma’lumotlarni tekshirib, {product.kind === "prop" ? "10 daqiqa ichida" : "tez orada"} siz bilan
               bog‘lanadi.
             </p>
-            <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700">
-              <p className="font-bold">Tezkor aloqa:</p>
+            <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-white/10 bg-black/40 p-4 text-xs text-stone-300">
+              <p className="font-bold text-white">Tezkor aloqa:</p>
               <p className="mt-1">
                 {product.kind === "prop" ? (
                   <>
                     PROP MENEDJER:{" "}
-                    <a href={`tel:${siteContacts.propManagerPhone.raw}`} className="font-black text-red-700 underline">
+                    <a href={`tel:${siteContacts.propManagerPhone.raw}`} className="font-black text-amber-300 underline">
                       {siteContacts.propManagerPhone.number}
                     </a>{" "}
                     •{" "}
@@ -256,7 +257,7 @@ export default function OrderModal({ product, onClose }: Props) {
                       href={siteContacts.telegramAdmin}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-bold text-slate-950 underline"
+                      className="font-bold text-white underline"
                     >
                       @iamvaisov
                     </a>
@@ -264,7 +265,7 @@ export default function OrderModal({ product, onClose }: Props) {
                 ) : (
                   <>
                     Ofis:{" "}
-                    <a href={`tel:${siteContacts.officePhones[0].raw}`} className="font-black text-red-700 underline">
+                    <a href={`tel:${siteContacts.officePhones[0].raw}`} className="font-black text-amber-300 underline">
                       {siteContacts.officePhones[0].number}
                     </a>
                   </>
@@ -274,65 +275,66 @@ export default function OrderModal({ product, onClose }: Props) {
             <button
               type="button"
               onClick={onClose}
-              className="mt-6 rounded-xl bg-red-700 px-8 py-3 font-bold text-white transition hover:bg-red-800"
+              className="gold-btn mt-6 rounded-xl px-8 py-3 font-black transition"
             >
               Yopish
             </button>
           </div>
         ) : (
           <form onSubmit={submit} className="space-y-5 p-5 md:p-7">
-            <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-slate-950">
+            {/* Summary Box */}
+            <div className="rounded-2xl border border-amber-400/35 bg-black/40 p-5">
               <div className="flex items-center justify-between gap-4">
-                <span className="text-sm text-slate-600">Aksiya narxi</span>
-                <strong className="text-lg">{formatPrice(product.price)}</strong>
+                <span className="text-sm text-stone-400">Aksiya narxi</span>
+                <strong className="text-lg text-white">{formatPrice(product.price)}</strong>
               </div>
               {!!product.serviceFee && (
                 <div className="mt-2 flex items-center justify-between gap-4 text-sm">
-                  <span className="text-slate-600">Rasmiylashtirish va konsultatsiya</span>
-                  <span className="font-semibold">{formatPrice(product.serviceFee)}</span>
+                  <span className="text-stone-400">Rasmiylashtirish va konsultatsiya</span>
+                  <span className="font-semibold text-stone-200">{formatPrice(product.serviceFee)}</span>
                 </div>
               )}
-              <div className="mt-3 flex items-center gap-2 rounded-xl border border-red-200 bg-white px-3.5 py-2.5 text-xs font-black text-red-700 shadow-sm">
-                <Gift className="h-4 w-4 shrink-0 text-amber-500" />
+              <div className="mt-3 flex items-center gap-2 rounded-xl border border-amber-400/35 bg-amber-400/10 px-3.5 py-2.5 text-xs font-black text-amber-300">
+                <Gift className="h-4 w-4 shrink-0 text-amber-400" />
                 <span>SOVG‘A: {product.giftText}</span>
               </div>
-              <div className="mt-4 flex items-center justify-between border-t border-red-200 pt-3">
-                <span className="font-bold">Jami to‘lov</span>
-                <strong className="text-xl text-red-700">{formatPrice(total)}</strong>
+              <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
+                <span className="font-bold text-stone-300">Jami to‘lov</span>
+                <strong className="font-display text-xl text-amber-300">{formatPrice(total)}</strong>
               </div>
             </div>
 
             {step === "details" && (
               <>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="space-y-2 text-sm font-bold text-slate-700">
+                  <label className="space-y-2 text-xs font-bold uppercase tracking-wider text-stone-300">
                     Ism va familiya
                     <input
                       value={name}
                       onChange={(event) => setName(event.target.value)}
                       required
-                      className="w-full rounded-xl border border-slate-300 px-4 py-3 font-normal outline-none transition focus:border-red-600 focus:ring-4 focus:ring-red-100"
+                      className="w-full rounded-xl border border-white/15 bg-black/40 px-4 py-3 text-sm font-normal text-white outline-none transition placeholder:text-stone-500 focus:border-amber-400"
                       placeholder="To‘liq ismingiz"
                     />
                   </label>
-                  <label className="space-y-2 text-sm font-bold text-slate-700">
+                  <label className="space-y-2 text-xs font-bold uppercase tracking-wider text-stone-300">
                     Telefon raqam
                     <input
                       type="tel"
                       value={phone}
                       onChange={(event) => setPhone(event.target.value)}
                       required
-                      className="w-full rounded-xl border border-slate-300 px-4 py-3 font-normal outline-none transition focus:border-red-600 focus:ring-4 focus:ring-red-100"
+                      className="w-full rounded-xl border border-white/15 bg-black/40 px-4 py-3 text-sm font-normal text-white outline-none transition placeholder:text-stone-500 focus:border-amber-400"
                       placeholder="+998 90 123 45 67"
                     />
                   </label>
                 </div>
 
                 {product.requireAgeCheck && (
-                  <div className="rounded-2xl border border-red-200 bg-red-50/70 p-4">
-                    <label className="block space-y-2 text-sm font-bold text-slate-900">
+                  <div className="rounded-2xl border border-amber-400/35 bg-amber-400/10 p-4">
+                    <label className="block space-y-2 text-sm font-bold text-amber-200">
                       <span className="flex items-center gap-2">
-                        <Calendar className="h-4 w-4 text-red-700" />
+                        <Calendar className="h-4 w-4 text-amber-400" />
                         Tug‘ilgan sanangiz (21 yoshgacha 50% chegirma uchun) *
                       </span>
                       <input
@@ -340,11 +342,11 @@ export default function OrderModal({ product, onClose }: Props) {
                         required
                         value={birthDate}
                         onChange={(event) => setBirthDate(event.target.value)}
-                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-normal outline-none transition focus:border-red-600"
+                        className="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-2.5 text-sm font-normal text-white outline-none transition focus:border-amber-400"
                       />
                     </label>
                     {ageInvalid && (
-                      <p className="mt-2 flex items-center gap-1.5 text-xs font-bold text-red-700">
+                      <p className="mt-2 flex items-center gap-1.5 text-xs font-bold text-red-400">
                         <ShieldAlert className="h-4 w-4 shrink-0" />
                         Ushbu 50% chegirma faqat 14–21 yoshdagilar uchun amal qiladi.
                       </p>
@@ -354,62 +356,64 @@ export default function OrderModal({ product, onClose }: Props) {
 
                 {product.kind === "course" && (
                   <div>
-                    <p className="mb-3 text-sm font-bold text-slate-700">To‘lov usulini tanlang</p>
+                    <p className="mb-3 text-xs font-bold uppercase tracking-wider text-stone-300">
+                      To‘lov usulini tanlang
+                    </p>
                     <div className="grid gap-3 sm:grid-cols-2">
                       <button
                         type="button"
                         onClick={() => setMethod("online")}
                         className={`rounded-2xl border p-4 text-left transition ${
                           method === "online"
-                            ? "border-red-600 bg-red-50 ring-2 ring-red-100"
-                            : "border-slate-200 hover:border-slate-400"
+                            ? "border-amber-400 bg-amber-400/10"
+                            : "border-white/10 bg-black/30 hover:border-white/25"
                         }`}
                       >
-                        <CreditCard className="mb-3 h-5 w-5 text-red-700" />
-                        <strong className="block text-slate-950">Hozir onlayn to‘layman</strong>
-                        <span className="mt-1 block text-xs text-slate-500">Karta orqali to‘lov va chek</span>
+                        <CreditCard className="mb-2.5 h-5 w-5 text-amber-400" />
+                        <strong className="block text-sm text-white">Hozir onlayn to‘layman</strong>
+                        <span className="mt-1 block text-xs text-stone-400">Karta orqali to‘lov va chek</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setMethod("cash")}
                         className={`rounded-2xl border p-4 text-left transition ${
                           method === "cash"
-                            ? "border-red-600 bg-red-50 ring-2 ring-red-100"
-                            : "border-slate-200 hover:border-slate-400"
+                            ? "border-amber-400 bg-amber-400/10"
+                            : "border-white/10 bg-black/30 hover:border-white/25"
                         }`}
                       >
-                        <Building2 className="mb-3 h-5 w-5 text-red-700" />
-                        <strong className="block text-slate-950">Markazda naqd to‘layman</strong>
-                        <span className="mt-1 block text-xs text-slate-500">Aksiya joyini band qilish</span>
+                        <Building2 className="mb-2.5 h-5 w-5 text-amber-400" />
+                        <strong className="block text-sm text-white">Markazda naqd to‘layman</strong>
+                        <span className="mt-1 block text-xs text-stone-400">Aksiya joyini band qilish</span>
                       </button>
                     </div>
                   </div>
                 )}
 
                 {method === "cash" && product.kind === "course" && (
-                  <label className="block space-y-2 text-sm font-bold text-slate-700">
+                  <label className="block space-y-2 text-xs font-bold uppercase tracking-wider text-stone-300">
                     Qulay tashrif vaqti
                     <input
                       value={visitTime}
                       onChange={(event) => setVisitTime(event.target.value)}
-                      className="w-full rounded-xl border border-slate-300 px-4 py-3 font-normal outline-none transition focus:border-red-600"
+                      className="w-full rounded-xl border border-white/15 bg-black/40 px-4 py-3 text-sm font-normal text-white outline-none transition placeholder:text-stone-500 focus:border-amber-400"
                       placeholder="Masalan: Ertaga, 15:00"
                     />
                   </label>
                 )}
 
-                <label className="flex items-start gap-3 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">
+                <label className="flex items-start gap-3 rounded-xl border border-white/10 bg-black/30 p-4 text-xs leading-5 text-stone-300">
                   <input
                     type="checkbox"
                     checked={accepted}
                     onChange={(event) => setAccepted(event.target.checked)}
-                    className="mt-1 h-4 w-4 accent-red-700"
+                    className="mt-0.5 h-4 w-4 accent-amber-400"
                   />
                   <span>
                     <button
                       type="button"
                       onClick={() => setShowOferta(true)}
-                      className="font-bold text-red-700 underline hover:text-red-800"
+                      className="font-bold text-amber-300 underline hover:text-amber-200"
                     >
                       Ommaviy oferta
                     </button>
@@ -418,7 +422,7 @@ export default function OrderModal({ product, onClose }: Props) {
                 </label>
 
                 {error && (
-                  <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-800">
+                  <p role="alert" className="rounded-xl border border-red-500/40 bg-red-950/70 p-3 text-xs font-semibold text-red-200">
                     {error}
                   </p>
                 )}
@@ -427,7 +431,7 @@ export default function OrderModal({ product, onClose }: Props) {
                   <button
                     type="submit"
                     disabled={!canProceedDetails || loading}
-                    className="flex w-full items-center justify-center rounded-xl bg-red-700 px-5 py-3.5 font-bold text-white transition hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="gold-btn flex w-full items-center justify-center rounded-xl px-5 py-3.5 text-sm font-black transition disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                     Aksiya joyini band qilish
@@ -440,7 +444,7 @@ export default function OrderModal({ product, onClose }: Props) {
                       setStep("payment")
                     }}
                     disabled={!canProceedDetails}
-                    className="w-full rounded-xl bg-red-700 px-5 py-3.5 font-bold text-white transition hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="gold-btn w-full rounded-xl px-5 py-3.5 text-sm font-black transition disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     To‘lovga o‘tish
                   </button>
@@ -456,55 +460,55 @@ export default function OrderModal({ product, onClose }: Props) {
                       type="button"
                       key={key}
                       onClick={() => setCard(key)}
-                      className={`rounded-xl border px-4 py-3 font-bold transition ${
+                      className={`rounded-xl border px-4 py-3 text-sm font-black transition ${
                         card === key
-                          ? "border-red-600 bg-red-50 text-red-800 ring-2 ring-red-100"
-                          : "border-slate-200 text-slate-600"
+                          ? "border-amber-400 bg-amber-400/15 text-amber-300"
+                          : "border-white/15 bg-black/30 text-stone-300"
                       }`}
                     >
                       {cards[key].label}
                     </button>
                   ))}
                 </div>
-                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                  <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
+                <div className="rounded-2xl border border-white/15 bg-black/40 p-5">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-stone-400">
                     {cards[card].label} karta raqami
                   </p>
                   <div className="mt-3 flex items-center justify-between gap-3">
-                    <span className="font-mono text-lg font-black tracking-wider text-slate-950 sm:text-xl">
+                    <span className="font-mono text-lg font-black tracking-wider text-amber-300 sm:text-xl">
                       {cards[card].number}
                     </span>
                     <button
                       type="button"
                       onClick={copyCard}
                       aria-label="Karta raqamini nusxalash"
-                      className="rounded-lg border border-slate-200 bg-white p-2.5 text-slate-600 transition hover:text-red-700"
+                      className="rounded-lg border border-white/15 bg-white/5 p-2.5 text-stone-200 transition hover:border-amber-400 hover:text-amber-300"
                     >
                       <Copy className="h-4 w-4" />
                     </button>
                   </div>
-                  <p className="mt-3 text-sm text-slate-500">
-                    Karta egasi: <strong className="text-slate-800">{cards[card].holder}</strong>
+                  <p className="mt-3 text-sm text-stone-400">
+                    Karta egasi: <strong className="text-white">{cards[card].holder}</strong>
                   </p>
-                  {copiedCard && <p className="mt-2 text-sm font-semibold text-red-700">Karta raqami nusxalandi</p>}
+                  {copiedCard && <p className="mt-2 text-xs font-bold text-amber-300">Karta raqami nusxalandi!</p>}
                 </div>
 
-                <label className="block cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 p-6 text-center transition hover:border-red-500 hover:bg-red-50/40">
+                <label className="block cursor-pointer rounded-2xl border-2 border-dashed border-amber-400/40 bg-black/30 p-6 text-center transition hover:border-amber-400 hover:bg-amber-400/5">
                   <input
                     type="file"
                     accept="image/jpeg,image/png,image/webp"
                     onChange={(event) => chooseReceipt(event.target.files?.[0])}
                     className="sr-only"
                   />
-                  <Upload className="mx-auto h-7 w-7 text-red-700" />
-                  <strong className="mt-3 block text-slate-900">
+                  <Upload className="mx-auto h-7 w-7 text-amber-400" />
+                  <strong className="mt-3 block text-sm text-white">
                     {receipt ? receipt.name : "To‘lov chekini yuklang"}
                   </strong>
-                  <span className="mt-1 block text-xs text-slate-500">JPG, PNG yoki WebP — 10 MB gacha</span>
+                  <span className="mt-1 block text-xs text-stone-400">JPG, PNG yoki WebP — 10 MB gacha</span>
                 </label>
 
                 {error && (
-                  <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-800">
+                  <p role="alert" className="rounded-xl border border-red-500/40 bg-red-950/70 p-3 text-xs font-semibold text-red-200">
                     {error}
                   </p>
                 )}
@@ -513,14 +517,14 @@ export default function OrderModal({ product, onClose }: Props) {
                   <button
                     type="button"
                     onClick={() => setStep("details")}
-                    className="rounded-xl border border-slate-300 px-4 py-3 font-bold text-slate-700 transition hover:bg-slate-50"
+                    className="rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-bold text-stone-200 transition hover:bg-white/10"
                   >
                     Orqaga
                   </button>
                   <button
                     type="submit"
                     disabled={!receipt || loading}
-                    className="flex items-center justify-center rounded-xl bg-red-700 px-4 py-3 font-bold text-white transition hover:bg-red-800 disabled:opacity-50"
+                    className="gold-btn flex items-center justify-center rounded-xl px-4 py-3 text-sm font-black transition disabled:opacity-45"
                   >
                     {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                     Tasdiqlash
@@ -534,32 +538,32 @@ export default function OrderModal({ product, onClose }: Props) {
 
       {showOferta && (
         <div
-          className="fixed inset-0 z-[130] flex items-center justify-center bg-slate-950/60 p-4"
+          className="fixed inset-0 z-[130] flex items-center justify-center bg-black/80 p-4"
           onMouseDown={(event) => event.target === event.currentTarget && setShowOferta(false)}
         >
-          <div className="max-h-[82vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-              <h3 className="text-lg font-black text-slate-950">Ommaviy oferta va aksiya shartlari</h3>
+          <div className="gala-card-gold max-h-[82vh] w-full max-w-lg overflow-y-auto rounded-3xl p-6 text-white">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <h3 className="font-display text-lg font-black text-amber-300">Ommaviy oferta va aksiya shartlari</h3>
               <button
                 type="button"
                 onClick={() => setShowOferta(false)}
-                className="rounded-full p-1.5 text-slate-500 hover:bg-slate-100"
+                className="rounded-full p-1.5 text-stone-400 hover:bg-white/10 hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="mt-4 space-y-3 text-sm leading-6 text-slate-600">
+            <div className="mt-4 space-y-3 text-sm leading-6 text-stone-300">
               <p>
                 1. Xorazm Forex akademiyasi ta’lim dasturlari va prop trading konsultatsiyasi xizmatlarini taqdim etadi.
                 Moliyaviy bozorlarda savdo qilish yuqori risk bilan bog‘liq bo‘lib, daromad kafolatlanmaydi.
               </p>
               <p>
-                2. <strong>1+1 Prop Aksiyasi</strong> doirasida tanlangan Imtihonli hisob bilan birga xuddi shu hajmdagi
-                Real Lite hisobi qo‘shimcha sovg‘a sifatida rasmiylashtiriladi.
+                2. <strong className="text-white">1+1 Prop Aksiyasi</strong> doirasida tanlangan Imtihonli hisob bilan
+                birga xuddi shu hajmdagi Real Lite hisobi qo‘shimcha sovg‘a sifatida rasmiylashtiriladi.
               </p>
               <p>
-                3. <strong>21 yoshgacha 50% chegirma</strong> aksiyasi faqat shaxsni tasdiqlovchi hujjat tekshirilgandan
-                so‘ng faollashtiriladi.
+                3. <strong className="text-white">21 yoshgacha 50% chegirma</strong> aksiyasi faqat shaxsni
+                tasdiqlovchi hujjat tekshirilgandan so‘ng faollashtiriladi.
               </p>
               <p>
                 4. To‘lov tasdiqlangach prop hisoblar 10 daqiqada rasmiylashtiriladi. Payout har oyning 14-sanasida
@@ -569,7 +573,7 @@ export default function OrderModal({ product, onClose }: Props) {
             <button
               type="button"
               onClick={() => setShowOferta(false)}
-              className="mt-5 w-full rounded-xl bg-red-700 py-3 font-bold text-white hover:bg-red-800"
+              className="gold-btn mt-5 w-full rounded-xl py-3 text-sm font-black"
             >
               Tushundim
             </button>

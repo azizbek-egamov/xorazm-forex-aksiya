@@ -1,7 +1,8 @@
 "use client"
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react"
-import { getOfferById, type DeepLinkProduct } from "@/lib/promo-data"
+import { ArrowRight, Bot, Send, Sparkles, X } from "lucide-react"
+import { getOfferById, siteContacts, type DeepLinkProduct } from "@/lib/promo-data"
 import OrderModal from "./OrderModal"
 
 type PromoContextValue = {
@@ -12,6 +13,7 @@ type PromoContextValue = {
   setSelectedPropId: (id: string) => void
   openOffer: (id: string) => void
   closeOrder: () => void
+  openBotModal: () => void
   scrollToSection: (sectionId: string) => void
 }
 
@@ -27,11 +29,17 @@ export function usePromo() {
 
 export function PromoProvider({ children }: { children: ReactNode }) {
   const [activeProduct, setActiveProduct] = useState<DeepLinkProduct | null>(null)
+  const [botModalOpen, setBotModalOpen] = useState(false)
   const [highlightedOfferId, setHighlightedOfferId] = useState<string | null>(null)
   const [autoClickingOfferId, setAutoClickingOfferId] = useState<string | null>(null)
   const [selectedPropId, setSelectedPropId] = useState<string>("prop-10000")
 
   const scrollToSection = useCallback((sectionId: string) => {
+    if (sectionId === "top") {
+      window.scrollTo({ top: 0, behavior: "smooth" })
+      window.history.replaceState(null, "", window.location.pathname)
+      return
+    }
     const el = document.getElementById(sectionId)
     if (!el) return
     el.scrollIntoView({ behavior: "smooth", block: "start" })
@@ -57,7 +65,10 @@ export function PromoProvider({ children }: { children: ReactNode }) {
     window.history.replaceState(null, "", `${window.location.pathname}${hash}`)
   }, [])
 
-  // Handle initial deep-link (?aksiya=... or ?offer=... or ?section=... or #hash)
+  const openBotModal = useCallback(() => {
+    setBotModalOpen(true)
+  }, [])
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     const offerParam = params.get("aksiya") || params.get("offer")
@@ -72,8 +83,6 @@ export function PromoProvider({ children }: { children: ReactNode }) {
       }
 
       const timers: number[] = []
-
-      // Step 1: Smoothly scroll to the exact offer card/button
       timers.push(
         window.setTimeout(() => {
           const target =
@@ -85,14 +94,12 @@ export function PromoProvider({ children }: { children: ReactNode }) {
         }, 250),
       )
 
-      // Step 2: Animate automatic button press on the exact CTA
       timers.push(
         window.setTimeout(() => {
           setAutoClickingOfferId(offer.id)
         }, 950),
       )
 
-      // Step 3: Open the OrderModal automatically
       timers.push(
         window.setTimeout(() => {
           setAutoClickingOfferId(null)
@@ -124,11 +131,68 @@ export function PromoProvider({ children }: { children: ReactNode }) {
         setSelectedPropId,
         openOffer,
         closeOrder,
+        openBotModal,
         scrollToSection,
       }}
     >
       {children}
       <OrderModal product={activeProduct} onClose={closeOrder} />
+
+      {/* Grand New Year Telegram Bot Modal */}
+      {botModalOpen && (
+        <div
+          className="modal-backdrop fixed inset-0 z-[110] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+          onMouseDown={(event) => event.target === event.currentTarget && setBotModalOpen(false)}
+        >
+          <div className="modal-card gala-card-gold w-full max-w-md rounded-3xl p-6 text-center text-white">
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => setBotModalOpen(false)}
+                aria-label="Yopish"
+                className="rounded-full border border-amber-400/30 bg-white/5 p-2 text-amber-200 transition hover:bg-red-600/30 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-400/40 bg-gradient-to-br from-amber-500/25 to-red-600/25 text-amber-300">
+              <Bot className="h-8 w-8" />
+            </div>
+            <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/15 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-amber-300">
+              <Sparkles className="h-3 w-3" />
+              Telegram Bot ishlab chiqilmoqda
+            </span>
+            <h2 className="font-display mt-3 text-2xl font-black text-white">
+              XF Grand New Year Bot tez kunda ochiladi!
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-stone-300">
+              Tap &amp; Earn, Har kunlik biletlar, Leaderboard va 31-dekabr Grand Finale sovg‘alari Telegram botda
+              ishga tushishi bilan <strong className="text-amber-300">@thexorazmforex</strong> kanalida e’lon
+              qilinadi.
+            </p>
+            <div className="mt-6 flex flex-col gap-2.5">
+              <a
+                href={siteContacts.telegramChannel}
+                target="_blank"
+                rel="noreferrer"
+                className="gold-btn inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-black transition"
+              >
+                <Send className="h-4 w-4" />
+                <span>@thexorazmforex kanaliga o‘tish</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href={siteContacts.telegramAdmin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-500/40 bg-red-950/50 py-3 text-xs font-bold text-red-200 transition hover:bg-red-900/50"
+              >
+                Savollar uchun: @iamvaisov
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </PromoContext.Provider>
   )
 }

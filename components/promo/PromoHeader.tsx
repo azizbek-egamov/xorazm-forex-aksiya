@@ -1,44 +1,23 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useState } from "react"
 import Image from "next/image"
-import { ArrowRight, ChevronDown, Flame, Menu, Phone, Send, X } from "lucide-react"
-import { siteContacts } from "@/lib/promo-data"
-import CountdownTimer from "./CountdownTimer"
+import { Menu, Send, X } from "lucide-react"
 import { usePromo } from "./PromoContext"
 
-const links = [
-  ["O‘rganish", "course-promo"],
-  ["1+1 Prop", "prop-promo"],
-  ["Qoidalar", "prop-rules"],
-  ["Aloqa", "contact"],
+const navLinks = [
+  ["Bosh sahifa", "top"],
+  ["O‘qish", "course-promo"],
+  ["Prop 1+1", "prop-promo"],
+  ["Grand New Year", "grand-new-year"],
+  ["Brokerlar", "brokers"],
+  ["Reytinglar", "rankings"],
+  ["Sovg‘alar", "prizes"],
 ] as const
 
 export default function PromoHeader() {
   const [open, setOpen] = useState(false)
-  const [phoneDropdown, setPhoneDropdown] = useState(false)
-  const dropdownRef = useRef<HTMLDivElement>(null)
-  const { scrollToSection } = usePromo()
-
-  useEffect(() => {
-    const onPointerDown = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setPhoneDropdown(false)
-      }
-    }
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setPhoneDropdown(false)
-        setOpen(false)
-      }
-    }
-    document.addEventListener("mousedown", onPointerDown)
-    window.addEventListener("keydown", onKeyDown)
-    return () => {
-      document.removeEventListener("mousedown", onPointerDown)
-      window.removeEventListener("keydown", onKeyDown)
-    }
-  }, [])
+  const { scrollToSection, openBotModal } = usePromo()
 
   const goTo = (id: string) => {
     scrollToSection(id)
@@ -46,176 +25,94 @@ export default function PromoHeader() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl">
-      {/* Rich Brand Crimson Top Urgency Strip */}
-      <div className="bg-gradient-to-r from-red-800 via-red-700 to-red-900 px-3 py-2 text-white">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 text-xs sm:px-6 lg:px-10">
-          <div className="flex min-w-0 items-center gap-2 font-semibold">
-            <Flame className="h-3.5 w-3.5 shrink-0 animate-pulse text-amber-300" />
-            <span className="truncate font-black uppercase tracking-wider text-white">YANGI YIL AKSIYASI</span>
-            <span className="hidden text-red-100 md:inline">tugashiga qoldi:</span>
-            <CountdownTimer variant="bar" />
-            <span className="hidden text-[11px] font-semibold text-red-100/90 lg:inline">
-              • Joylar cheklangan
-            </span>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={() => goTo("prop-promo")}
-              className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[11px] font-black text-red-800 shadow-sm transition hover:bg-amber-300 hover:text-slate-950"
-            >
-              <span>1+1 Aksiyani olish</span>
-              <ArrowRight className="h-3 w-3" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Header */}
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-3 sm:px-6 lg:px-10">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-red-500/20 bg-[#0d0507]/85 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+        {/* Brand */}
         <button
           type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="flex items-center gap-3"
-          aria-label="Bosh sahifaga qaytish"
+          onClick={() => goTo("top")}
+          className="flex items-center gap-2.5"
+          aria-label="Bosh sahifa"
         >
           <Image
             src="/images/xorazm-logo-cropped.png"
             alt="Xorazm Forex"
-            width={56}
-            height={56}
+            width={40}
+            height={40}
             priority
-            className="h-11 w-11 object-contain"
+            className="h-9 w-9 rounded-lg bg-white/95 object-contain p-0.5"
           />
-          <div className="text-left">
-            <strong className="block text-base font-black leading-none tracking-tight text-slate-950 sm:text-lg">
+          <div className="text-left leading-tight">
+            <strong className="font-display block text-sm font-black tracking-wider text-white sm:text-base">
               XORAZM FOREX
             </strong>
-            <span className="mt-1 block text-[10px] font-black uppercase tracking-[0.18em] text-red-700">
-              1+1 Prop &amp; Yangi Yil Aksiyasi
+            <span className="block text-[9px] font-bold uppercase tracking-[0.2em] text-amber-400">
+              Grand New Year
             </span>
           </div>
         </button>
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Asosiy navigatsiya">
-          {links.map(([label, id]) => (
+        {/* Main Navigation matching brief */}
+        <nav className="hidden items-center gap-5 xl:flex" aria-label="Asosiy navigatsiya">
+          {navLinks.map(([label, id], index) => (
             <button
-              type="button"
               key={id}
+              type="button"
               onClick={() => goTo(id)}
-              className="text-sm font-bold text-slate-600 transition hover:text-red-700"
+              className={`relative py-1 text-xs font-bold tracking-wide transition ${
+                index === 0
+                  ? "text-amber-300 after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-amber-400"
+                  : "text-stone-300 hover:text-amber-300"
+              }`}
             >
               {label}
             </button>
           ))}
         </nav>
 
+        {/* Right Controls */}
         <div className="flex items-center gap-2.5">
-          <div ref={dropdownRef} className="relative hidden xl:block">
-            <button
-              type="button"
-              onClick={() => setPhoneDropdown((v) => !v)}
-              aria-expanded={phoneDropdown}
-              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-bold text-slate-900 transition hover:border-red-300 hover:bg-red-50/50"
-            >
-              <Phone className="h-3.5 w-3.5 text-red-700" />
-              <span>{siteContacts.propManagerPhone.number}</span>
-              <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
-            </button>
-
-            {phoneDropdown && (
-              <div className="absolute right-0 top-full mt-2 w-72 rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl">
-                <p className="px-2 pb-1 text-[10px] font-black uppercase tracking-wider text-red-700">
-                  1+1 Prop hisoblar (10 daqiqada)
-                </p>
-                <a
-                  href={`tel:${siteContacts.propManagerPhone.raw}`}
-                  className="flex items-center justify-between rounded-xl bg-red-50 p-2.5 font-black text-red-800 hover:bg-red-100"
-                >
-                  <span>{siteContacts.propManagerPhone.number}</span>
-                  <span className="text-[10px] font-extrabold uppercase text-red-700">Prop Menedjer</span>
-                </a>
-                <div className="my-2 border-t border-slate-100" />
-                <p className="px-2 pb-1 text-[10px] font-black uppercase tracking-wider text-slate-400">
-                  O‘quv aksiyalari / Ofis
-                </p>
-                {siteContacts.officePhones.map((phone) => (
-                  <a
-                    key={phone.number}
-                    href={`tel:${phone.raw}`}
-                    className="flex items-center justify-between rounded-xl p-2 font-bold text-slate-800 hover:bg-red-50 hover:text-red-700"
-                  >
-                    <span>{phone.number}</span>
-                    <span className="text-[10px] font-semibold text-slate-400">Ofis</span>
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
+          <span className="hidden rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-bold text-stone-200 sm:inline-block">
+            UZ
+          </span>
 
           <button
             type="button"
-            onClick={() => goTo("prop-promo")}
-            className="hidden rounded-xl bg-red-700 px-5 py-2.5 text-sm font-black text-white shadow-md shadow-red-700/20 transition hover:bg-red-800 sm:block"
+            onClick={openBotModal}
+            className="ruby-btn inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-black transition sm:text-sm"
           >
-            Joyni band qilish
+            <Send className="h-3.5 w-3.5" />
+            <span>Botga o‘tish</span>
           </button>
 
           <button
             type="button"
-            onClick={() => setOpen((value) => !value)}
-            className="rounded-xl border border-slate-200 p-2.5 text-slate-900 lg:hidden"
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white xl:hidden"
+            aria-label="Menyu"
             aria-expanded={open}
-            aria-label="Mobil menyu"
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Menu */}
       {open && (
-        <nav className="max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-slate-200 bg-white px-4 py-5 shadow-2xl lg:hidden">
-          <div className="space-y-1">
-            {links.map(([label, id]) => (
+        <div className="border-t border-red-500/20 bg-[#12070a]/98 px-4 py-4 backdrop-blur-xl xl:hidden">
+          <div className="grid grid-cols-2 gap-2">
+            {navLinks.map(([label, id]) => (
               <button
-                type="button"
                 key={id}
+                type="button"
                 onClick={() => goTo(id)}
-                className="block w-full rounded-xl px-4 py-3 text-left font-bold text-slate-800 transition hover:bg-red-50 hover:text-red-700"
+                className="rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-left text-xs font-bold text-stone-200 transition hover:border-amber-400/50 hover:text-amber-300"
               >
                 {label}
               </button>
             ))}
           </div>
-
-          <div className="mt-4 space-y-2.5 border-t border-slate-200 pt-4">
-            <a
-              href={`tel:${siteContacts.propManagerPhone.raw}`}
-              className="flex items-center justify-between rounded-xl border-2 border-red-600 bg-red-50 px-4 py-3 text-sm font-black text-red-900"
-            >
-              <span className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-red-700" />
-                {siteContacts.propManagerPhone.number}
-              </span>
-              <span className="rounded-full bg-red-700 px-2.5 py-0.5 text-[10px] font-black text-white">
-                PROP MENEDJER
-              </span>
-            </a>
-
-            <a
-              href={siteContacts.telegramAdmin}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center justify-center gap-2 rounded-xl bg-red-700 px-4 py-3 text-sm font-black text-white"
-            >
-              <Send className="h-4 w-4 text-amber-300" />
-              <span>Telegram: @iamvaisov</span>
-            </a>
-          </div>
-        </nav>
+        </div>
       )}
     </header>
   )

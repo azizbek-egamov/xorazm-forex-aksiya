@@ -17,78 +17,51 @@ import { grandFeaturesBar, siteContacts } from "@/lib/promo-data"
 import CountdownTimer from "./CountdownTimer"
 import { usePromo } from "./PromoContext"
 
-function FestivePineTree({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 180 280" fill="none" className={className} aria-hidden="true">
-      {/* Golden Star Top */}
-      <path
-        d="M90 6L96 22H113L99.5 32L104.5 48L90 38L75.5 48L80.5 32L67 22H84L90 6Z"
-        fill="#FBBF24"
-      />
-      <circle cx="90" cy="28" r="22" fill="#FDE68A" fillOpacity="0.22" />
-
-      {/* Layer 1 */}
-      <path d="M90 38L128 92H52L90 38Z" fill="#0F4D2A" />
-      <path d="M90 38L128 92H90V38Z" fill="#0A3A1F" />
-      <path d="M90 38L103 58C95 62 85 62 77 58L90 38Z" fill="#FFFFFF" fillOpacity="0.82" />
-
-      {/* Layer 2 */}
-      <path d="M90 72L146 142H34L90 72Z" fill="#14532D" />
-      <path d="M90 72L146 142H90V72Z" fill="#0C3E21" />
-      <path d="M56 115L70 118L64 127L48 124L56 115Z" fill="#FFFFFF" fillOpacity="0.6" />
-      <path d="M124 115L132 124L116 127L110 118L124 115Z" fill="#FFFFFF" fillOpacity="0.5" />
-
-      {/* Layer 3 */}
-      <path d="M90 112L162 196H18L90 112Z" fill="#166534" />
-      <path d="M90 112L162 196H90V112Z" fill="#0F4D2A" />
-
-      {/* Layer 4 */}
-      <path d="M90 156L174 248H6L90 156Z" fill="#14532D" />
-      <path d="M90 156L174 248H90V156Z" fill="#0A361C" />
-
-      {/* Trunk */}
-      <rect x="78" y="248" width="24" height="26" rx="4" fill="#5C2D0C" />
-
-      {/* Warm Fairy Lights & Ornaments */}
-      <circle cx="80" cy="74" r="5" fill="#EF4444" />
-      <circle cx="104" cy="82" r="4.5" fill="#FBBF24" />
-      <circle cx="68" cy="118" r="5.5" fill="#FBBF24" />
-      <circle cx="94" cy="112" r="4" fill="#FEF3C7" />
-      <circle cx="114" cy="126" r="5.5" fill="#EF4444" />
-      <circle cx="52" cy="168" r="6" fill="#EF4444" />
-      <circle cx="86" cy="164" r="5" fill="#FBBF24" />
-      <circle cx="122" cy="172" r="6" fill="#FBBF24" />
-      <circle cx="72" cy="196" r="4" fill="#FEF3C7" />
-      <circle cx="108" cy="202" r="4.5" fill="#EF4444" />
-      <circle cx="42" cy="224" r="6.5" fill="#FBBF24" />
-      <circle cx="78" cy="228" r="6" fill="#EF4444" />
-      <circle cx="116" cy="224" r="6.5" fill="#EF4444" />
-      <circle cx="144" cy="232" r="5.5" fill="#FBBF24" />
-
-      {/* Soft Glows on fairy lights */}
-      <circle cx="104" cy="82" r="11" fill="#FBBF24" fillOpacity="0.22" />
-      <circle cx="68" cy="118" r="12" fill="#FBBF24" fillOpacity="0.22" />
-      <circle cx="122" cy="172" r="13" fill="#FBBF24" fillOpacity="0.22" />
-      <circle cx="42" cy="224" r="13" fill="#FBBF24" fillOpacity="0.22" />
-    </svg>
-  )
-}
-
 export default function PromoHero() {
   const { scrollToSection, openBotModal } = usePromo()
 
   return (
     <section className="relative overflow-hidden pb-10 pt-20 sm:pt-24">
-      {/* Illuminated Festive Pine Trees Framing the Left & Right Edges */}
-      <FestivePineTree className="pointer-events-none absolute -left-16 top-20 z-10 hidden h-[360px] w-[230px] opacity-90 drop-shadow-[0_0_30px_rgba(245,158,11,0.18)] 2xl:block" />
-      <FestivePineTree className="pointer-events-none absolute -right-16 top-20 z-10 hidden h-[360px] w-[230px] opacity-90 drop-shadow-[0_0_30px_rgba(245,158,11,0.18)] 2xl:block" />
+      {/* Photorealistic Illuminated Festive Pine Trees Framing Left & Right Viewport Edges */}
+      <div
+        className="pointer-events-none fixed left-0 top-14 z-[5] hidden h-[80vh] w-40 select-none mix-blend-lighten lg:block xl:w-52 2xl:w-64"
+        style={{
+          WebkitMaskImage: "linear-gradient(to right, black 48%, transparent 98%)",
+          maskImage: "linear-gradient(to right, black 48%, transparent 98%)",
+        }}
+        aria-hidden="true"
+      >
+        <Image
+          src="/images/pine-frame.jpg"
+          alt=""
+          fill
+          priority
+          sizes="256px"
+          className="object-cover object-left-top opacity-95"
+        />
+      </div>
 
-      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <div
+        className="pointer-events-none fixed right-0 top-14 z-[5] hidden h-[80vh] w-40 -scale-x-100 select-none mix-blend-lighten lg:block xl:w-52 2xl:w-64"
+        style={{
+          WebkitMaskImage: "linear-gradient(to right, black 48%, transparent 98%)",
+          maskImage: "linear-gradient(to right, black 48%, transparent 98%)",
+        }}
+        aria-hidden="true"
+      >
+        <Image
+          src="/images/pine-frame.jpg"
+          alt=""
+          fill
+          priority
+          sizes="256px"
+          className="object-cover object-left-top opacity-95"
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         {/* TOP HERO BANNER STAGE */}
         <div className="relative overflow-hidden rounded-3xl border border-amber-400/25 bg-gradient-to-br from-[#19090d] via-[#100609] to-[#1a0a0d] p-5 shadow-2xl sm:p-8 lg:p-10">
-          {/* Decorative Pine Trees inside Hero corners */}
-          <FestivePineTree className="pointer-events-none absolute -bottom-10 -left-10 z-0 h-56 w-36 opacity-50 sm:h-64 sm:w-44" />
-          <FestivePineTree className="pointer-events-none absolute -bottom-10 -right-8 z-0 h-56 w-36 opacity-55 sm:h-64 sm:w-44" />
 
           {/* Background Blended Prize Visual */}
           <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[62%] lg:block">

@@ -10,16 +10,23 @@ const flakes = Array.from({ length: FLAKE_COUNT }, (_, i) => {
   const delay = ((i * 17) % 140) / 10 // staggered negative delay
   const drift = (i % 2 === 0 ? 1 : -1) * (12 + ((i * 11) % 26))
   const opacity = 0.45 + ((i * 7) % 50) / 100 // 0.45 .. 0.94
-  return { left, size, dur, delay, drift, opacity }
+
+  // Responsive density: Mobile = 20, Tablet (sm) = 45, Desktop (lg) = 85
+  const visibilityClass = i < 20 ? "" : i < 45 ? "hidden sm:block" : "hidden lg:block"
+
+  return { left, size, dur, delay, drift, opacity, visibilityClass }
 })
 
 export default function SnowfallOverlay() {
   return (
-    <div className="pointer-events-none fixed inset-0 z-30 overflow-hidden" aria-hidden="true">
+    <div
+      className="pointer-events-none fixed inset-0 z-30 overflow-hidden opacity-65 sm:opacity-85 lg:opacity-100"
+      aria-hidden="true"
+    >
       {flakes.map((f, i) => (
         <span
           key={i}
-          className="snow-flake"
+          className={`snow-flake ${f.visibilityClass}`}
           style={
             {
               left: `${f.left.toFixed(2)}%`,

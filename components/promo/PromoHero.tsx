@@ -22,12 +22,16 @@ export default function PromoHero() {
 
   return (
     <section className="relative overflow-hidden pb-10 pt-20 sm:pt-24">
-      {/* Photorealistic Illuminated Festive Pine Trees Framing Left & Right Viewport Edges */}
+      {/* Photorealistic Illuminated Festive Pine Trees Grounded at Bottom Left & Right (All Screens including Mobile) */}
       <div
-        className="pointer-events-none fixed left-0 top-14 z-[5] hidden h-[80vh] w-40 select-none mix-blend-lighten lg:block xl:w-52 2xl:w-64"
+        className="pointer-events-none fixed -bottom-16 left-0 z-[1] h-[62vh] w-40 select-none opacity-40 blur-[1.5px] mix-blend-lighten sm:h-[70vh] sm:w-48 lg:-bottom-20 lg:h-[82vh] lg:w-56 lg:opacity-85 lg:blur-0 xl:w-64 2xl:w-72"
         style={{
-          WebkitMaskImage: "linear-gradient(to right, black 48%, transparent 98%)",
-          maskImage: "linear-gradient(to right, black 48%, transparent 98%)",
+          WebkitMaskImage:
+            "linear-gradient(to right, black 45%, transparent 98%), linear-gradient(to top, black 75%, transparent 100%)",
+          WebkitMaskComposite: "source-in",
+          maskImage:
+            "linear-gradient(to right, black 45%, transparent 98%), linear-gradient(to top, black 75%, transparent 100%)",
+          maskComposite: "intersect",
         }}
         aria-hidden="true"
       >
@@ -36,16 +40,20 @@ export default function PromoHero() {
           alt=""
           fill
           priority
-          sizes="256px"
-          className="object-cover object-left-top opacity-95"
+          sizes="(max-width: 1024px) 192px, 288px"
+          className="object-cover object-left-bottom"
         />
       </div>
 
       <div
-        className="pointer-events-none fixed right-0 top-14 z-[5] hidden h-[80vh] w-40 -scale-x-100 select-none mix-blend-lighten lg:block xl:w-52 2xl:w-64"
+        className="pointer-events-none fixed -bottom-16 right-0 z-[1] h-[62vh] w-40 -scale-x-100 select-none opacity-40 blur-[1.5px] mix-blend-lighten sm:h-[70vh] sm:w-48 lg:-bottom-20 lg:h-[82vh] lg:w-56 lg:opacity-85 lg:blur-0 xl:w-64 2xl:w-72"
         style={{
-          WebkitMaskImage: "linear-gradient(to right, black 48%, transparent 98%)",
-          maskImage: "linear-gradient(to right, black 48%, transparent 98%)",
+          WebkitMaskImage:
+            "linear-gradient(to right, black 45%, transparent 98%), linear-gradient(to top, black 75%, transparent 100%)",
+          WebkitMaskComposite: "source-in",
+          maskImage:
+            "linear-gradient(to right, black 45%, transparent 98%), linear-gradient(to top, black 75%, transparent 100%)",
+          maskComposite: "intersect",
         }}
         aria-hidden="true"
       >
@@ -54,8 +62,8 @@ export default function PromoHero() {
           alt=""
           fill
           priority
-          sizes="256px"
-          className="object-cover object-left-top opacity-95"
+          sizes="(max-width: 1024px) 192px, 288px"
+          className="object-cover object-left-bottom"
         />
       </div>
 

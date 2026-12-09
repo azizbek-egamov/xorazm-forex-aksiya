@@ -9,7 +9,7 @@ export default function PromoFooter() {
   return (
     <footer
       id="contact"
-      className="scroll-mt-20 border-t border-red-500/20 bg-[#0d0507] pb-24 pt-12 text-white sm:pb-12"
+      className="relative z-10 scroll-mt-20 border-t border-red-500/20 bg-[#0d0507] pb-24 pt-12 text-white sm:pb-12"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div data-spotlight className="rounded-3xl p-2 sm:p-4">

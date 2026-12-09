@@ -30,7 +30,7 @@ export default function GrandNewYearHubSection() {
   const { openBotModal } = usePromo()
 
   return (
-    <section id="grand-new-year" className="scroll-mt-20 py-14 md:py-20">
+    <section id="grand-new-year" className="relative z-10 scroll-mt-20 py-14 md:py-20">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div data-spotlight className="rounded-3xl p-2 sm:p-4">
         {/* Header */}

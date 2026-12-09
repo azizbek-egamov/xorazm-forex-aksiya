@@ -8,9 +8,8 @@ import CountdownTimer from "./CountdownTimer"
 import { usePromo } from "./PromoContext"
 
 const links = [
+  ["O‘rganish", "course-promo"],
   ["1+1 Prop", "prop-promo"],
-  ["O‘quv aksiyasi", "course-promo"],
-  ["Foyda solishtirish", "value-anchor"],
   ["Qoidalar", "prop-rules"],
   ["Aloqa", "contact"],
 ] as const

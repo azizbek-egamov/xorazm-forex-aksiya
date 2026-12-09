@@ -1,239 +1,204 @@
 "use client"
 
 import { useState } from "react"
-import Image from "next/image"
-import { ArrowRight, CheckCircle2, Flame, Gift, ShieldCheck, Sparkles, Timer, Zap } from "lucide-react"
-import { formatPrice, PROP_SERVICE_FEE } from "@/lib/promo-data"
+import { ArrowRight, Bot, Gift, GraduationCap, Send, Sparkles, TrendingUp, X } from "lucide-react"
+import { siteContacts } from "@/lib/promo-data"
 import CountdownTimer from "./CountdownTimer"
 import { usePromo } from "./PromoContext"
 
-type HeroOffer = {
-  id: string
-  tab: string
-  badge: string
-  title: string
-  oldPrice: string
-  newPrice: string
-  gift: string
-  scarcity: string
-  isProp: boolean
+function ChristmasTreeSvg({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 120 150" fill="none" className={className} aria-hidden="true">
+      {/* Star */}
+      <path
+        d="M60 4L63.8 14.5H75L66 21L69.4 31.5L60 25L50.6 31.5L54 21L45 14.5H56.2L60 4Z"
+        fill="#F59E0B"
+      />
+      {/* Top Tier */}
+      <path d="M60 24L84 58H36L60 24Z" fill="#B91C1C" />
+      {/* Middle Tier */}
+      <path d="M60 46L96 90H24L60 46Z" fill="#DC2626" />
+      {/* Bottom Tier */}
+      <path d="M60 72L108 124H12L60 72Z" fill="#991B1B" />
+      {/* Trunk */}
+      <rect x="52" y="124" width="16" height="20" rx="3" fill="#78350F" />
+      {/* Ornaments */}
+      <circle cx="54" cy="48" r="3.5" fill="#FDE68A" />
+      <circle cx="68" cy="72" r="4" fill="#FBBF24" />
+      <circle cx="46" cy="80" r="3.5" fill="#FFFFFF" />
+      <circle cx="76" cy="108" r="4.5" fill="#FDE68A" />
+      <circle cx="40" cy="110" r="4" fill="#FBBF24" />
+      <circle cx="60" cy="102" r="3.5" fill="#FFFFFF" />
+    </svg>
+  )
 }
 
-const heroOffers: HeroOffer[] = [
-  {
-    id: "prop-10000",
-    tab: "1+1 Prop (Hit)",
-    badge: "ENG KO‘P TANLANGAN",
-    title: "$10 000 Imtihonli + $10 000 Real Lite",
-    oldPrice: "3 000 000+ so‘m",
-    newPrice: "1 500 000 so‘m",
-    gift: "🎁 $10 000 Real Lite hisob SOVG‘A ($50–$100/kun)",
-    scarcity: "23 ta hisob qoldi",
-    isProp: true,
-  },
-  {
-    id: "ny-start-prop",
-    tab: "4 mln + $5K Prop",
-    badge: "YANGI YIL HIT KURSI",
-    title: "Treyding Kursi + $5 000 Prop Hisob",
-    oldPrice: "6 000 000 so‘m",
-    newPrice: "4 000 000 so‘m",
-    gift: "🎁 $5 000 lik Prop hisob SOVG‘A beriladi",
-    scarcity: "Atigi 4 ta joy qoldi!",
-    isProp: false,
-  },
-  {
-    id: "ny-youth-50",
-    tab: "21 yoshgacha -50%",
-    badge: "YOSHLAR CHEGIRMASI",
-    title: "50% Chegirma + $20 Real Depozit",
-    oldPrice: "6 000 000 so‘m",
-    newPrice: "3 000 000 so‘m",
-    gift: "🎁 $20 real savdo depoziti SOVG‘A",
-    scarcity: "Atigi 5 ta joy qoldi!",
-    isProp: false,
-  },
-]
+function GiftBoxSvg({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 100 100" fill="none" className={className} aria-hidden="true">
+      {/* Box body */}
+      <rect x="14" y="38" width="72" height="52" rx="10" fill="#B91C1C" />
+      {/* Lid */}
+      <rect x="8" y="26" width="84" height="16" rx="6" fill="#DC2626" />
+      {/* Vertical Ribbon */}
+      <rect x="44" y="26" width="12" height="64" fill="#FBBF24" />
+      {/* Horizontal Ribbon */}
+      <rect x="14" y="58" width="72" height="10" fill="#FBBF24" />
+      {/* Bow */}
+      <path
+        d="M50 26C41 12 24 14 28 26H50ZM50 26C59 12 76 14 72 26H50Z"
+        fill="#F59E0B"
+      />
+    </svg>
+  )
+}
 
 export default function PromoHero() {
-  const [selectedId, setSelectedId] = useState<string>("prop-10000")
-  const { openOffer, scrollToSection } = usePromo()
-  const activeOffer = heroOffers.find((o) => o.id === selectedId) ?? heroOffers[0]
+  const { scrollToSection } = usePromo()
+  const [botModalOpen, setBotModalOpen] = useState(false)
 
   return (
-    <section className="candlestick-bg relative overflow-hidden bg-[#f7f7f5] pt-28 sm:pt-32">
-      <div className="absolute inset-y-0 right-0 hidden w-[34%] bg-red-700 lg:block" />
-      <div className="pointer-events-none absolute left-0 top-32 h-72 w-72 rounded-full bg-red-100/70 blur-3xl" />
+    <section className="candlestick-bg relative overflow-hidden bg-gradient-to-b from-red-50/70 via-white to-[#f7f7f5] pb-16 pt-28 sm:pb-20 sm:pt-36">
+      {/* Festive Decorative Trees & Gifts (Responsive, clean) */}
+      <ChristmasTreeSvg className="pointer-events-none absolute -left-8 bottom-4 hidden h-44 w-36 opacity-90 lg:block xl:left-6 xl:h-52 xl:w-44" />
+      <GiftBoxSvg className="pointer-events-none absolute left-28 bottom-4 hidden h-20 w-20 -rotate-6 opacity-95 xl:block" />
 
-      <div className="relative mx-auto grid max-w-[1440px] items-center gap-10 px-4 py-10 sm:px-6 md:py-16 lg:grid-cols-[1.06fr_.94fr] lg:gap-12 lg:px-10 lg:py-20">
-        <div className="relative z-10 max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-white px-4 py-1.5 text-xs font-black uppercase tracking-[0.16em] text-red-700 shadow-sm">
-            <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-            <span>Yangi yil aksiyasi • 31-dekabrgacha</span>
-          </div>
+      <ChristmasTreeSvg className="pointer-events-none absolute -right-8 bottom-4 hidden h-44 w-36 opacity-90 lg:block xl:right-6 xl:h-52 xl:w-44" />
+      <GiftBoxSvg className="pointer-events-none absolute right-28 bottom-4 hidden h-20 w-20 rotate-6 opacity-95 xl:block" />
 
-          <h1 className="mt-5 text-balance text-4xl font-black leading-[1.03] tracking-[-0.04em] text-slate-950 sm:text-6xl lg:text-[64px]">
-            Bitta to‘lov — <span className="text-red-700">ikkita natija.</span> O‘qish va kapital birgalikda!
-          </h1>
-
-          <p className="mt-5 text-base leading-7 text-slate-600 sm:text-lg">
-            Oddiy kunlarda alohida millionlab so‘m turadigan hisob va kurslarni yil oxirigacha{" "}
-            <strong className="text-slate-950">2 barobar foyda</strong> bilan oling:
-          </p>
-
-          <div className="mt-5 grid gap-2.5 sm:grid-cols-3">
-            <button
-              type="button"
-              onClick={() => scrollToSection("prop-promo")}
-              className="rounded-2xl border border-red-200 bg-white p-3.5 text-left shadow-sm transition hover:border-red-500 hover:shadow-md"
-            >
-              <span className="block text-[10px] font-black uppercase tracking-wider text-red-700">1+1 Prop</span>
-              <strong className="mt-0.5 block text-sm font-black text-slate-950">Imtihonli + Real Lite</strong>
-              <span className="text-xs font-semibold text-slate-500">530 ming so‘mdan</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection("course-promo")}
-              className="rounded-2xl border border-red-200 bg-white p-3.5 text-left shadow-sm transition hover:border-red-500 hover:shadow-md"
-            >
-              <span className="block text-[10px] font-black uppercase tracking-wider text-red-700">Hit Paket</span>
-              <strong className="mt-0.5 block text-sm font-black text-slate-950">4 mln + $5 000 Prop</strong>
-              <span className="text-xs font-semibold text-slate-500">4 ta joy qoldi</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection("course-promo")}
-              className="rounded-2xl border border-red-200 bg-white p-3.5 text-left shadow-sm transition hover:border-red-500 hover:shadow-md"
-            >
-              <span className="block text-[10px] font-black uppercase tracking-wider text-red-700">≤21 Yosh</span>
-              <strong className="mt-0.5 block text-sm font-black text-slate-950">3 mln + $20 Depozit</strong>
-              <span className="text-xs font-semibold text-slate-500">50% chegirma</span>
-            </button>
-          </div>
-
-          <div className="mt-6">
-            <CountdownTimer variant="card" />
-          </div>
-
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <button
-              type="button"
-              onClick={() => scrollToSection("prop-promo")}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-700 px-7 py-4 text-sm font-black text-white shadow-lg shadow-red-700/25 transition hover:-translate-y-0.5 hover:bg-red-800 sm:text-base"
-            >
-              <Gift className="h-5 w-5 text-amber-300" />
-              <span>Barcha 1+1 narxlarni ko‘rish</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection("value-anchor")}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-4 text-sm font-bold text-slate-900 transition hover:border-red-500 hover:text-red-700 sm:text-base"
-            >
-              Qancha pul tejaysiz?
-            </button>
-          </div>
+      <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
+        {/* Top Festive Pill */}
+        <div className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-white px-4 py-1.5 text-xs font-black uppercase tracking-[0.18em] text-red-700 shadow-sm">
+          <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+          <span>🎄 Yangi Yil Aksiyasi • 31-dekabrgacha 🎁</span>
         </div>
 
-        <div className="relative z-10">
-          <div className="overflow-hidden rounded-3xl border-2 border-red-200 bg-white shadow-2xl shadow-red-950/15">
-            <div className="flex items-center justify-between gap-2 bg-gradient-to-r from-red-700 via-red-700 to-red-800 px-6 py-4 text-white">
-              <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider">
-                <Zap className="h-4 w-4 text-amber-300" />
-                Tezkor aksiya tanlash
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-amber-200">
-                <Timer className="h-3.5 w-3.5" />
-                10 daqiqada tayyor
-              </span>
-            </div>
+        {/* Main Headline */}
+        <h1 className="mt-5 text-balance text-4xl font-black leading-[1.04] tracking-[-0.04em] text-slate-950 sm:text-6xl">
+          Yangi yilda <span className="text-red-700">2x imkoniyat</span> va sovg‘alar!
+        </h1>
 
-            <div className="p-6 sm:p-7">
-              <div className="grid grid-cols-3 gap-1.5 rounded-2xl bg-slate-100 p-1.5">
-                {heroOffers.map((offer) => (
-                  <button
-                    key={offer.id}
-                    type="button"
-                    onClick={() => setSelectedId(offer.id)}
-                    className={`rounded-xl px-2.5 py-2.5 text-xs font-black transition ${
-                      selectedId === offer.id
-                        ? "bg-red-700 text-white shadow-sm"
-                        : "text-slate-600 hover:text-red-700"
-                    }`}
-                  >
-                    {offer.tab}
-                  </button>
-                ))}
-              </div>
+        <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
+          Kerakli yo‘nalishni tanlang: kurslarda <strong className="text-slate-950">$5 000 prop</strong> yoki{" "}
+          <strong className="text-slate-950">50% chegirma + $20 depozit</strong>, prop hisoblarda esa{" "}
+          <strong className="text-red-700">1+1 sovg‘a</strong>!
+        </p>
 
-              <div className="mt-5 rounded-2xl border border-red-100 bg-gradient-to-br from-red-50/80 via-white to-white p-5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] font-black uppercase tracking-widest text-red-700">
-                    {activeOffer.badge}
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-red-100 px-3 py-0.5 text-[11px] font-black text-red-800">
-                    <Flame className="h-3 w-3 animate-pulse text-red-600" />
-                    {activeOffer.scarcity}
-                  </span>
-                </div>
+        {/* Mobile mini tree + gift icons */}
+        <div className="mt-4 flex items-center justify-center gap-4 lg:hidden">
+          <ChristmasTreeSvg className="h-14 w-12" />
+          <GiftBoxSvg className="h-12 w-12" />
+          <ChristmasTreeSvg className="h-14 w-12" />
+        </div>
 
-                <h2 className="mt-3 text-xl font-black leading-snug text-slate-950 sm:text-2xl">
-                  {activeOffer.title}
-                </h2>
+        {/* Schetchik (Countdown) */}
+        <div className="mx-auto mt-7 max-w-lg">
+          <CountdownTimer variant="card" />
+        </div>
 
-                <div className="mt-4 flex flex-wrap items-baseline gap-3">
-                  <span className="text-3xl font-black text-red-700 sm:text-4xl">{activeOffer.newPrice}</span>
-                  <span className="text-sm font-bold text-slate-400 line-through">{activeOffer.oldPrice}</span>
-                </div>
-                {activeOffer.isProp && (
-                  <p className="mt-1 text-xs font-medium text-slate-500">
-                    + {formatPrice(PROP_SERVICE_FEE)} rasmiylashtirish haqi
-                  </p>
-                )}
+        {/* EXACT 3 MAIN BUTTONS */}
+        <div className="mx-auto mt-8 grid max-w-3xl gap-3.5 sm:grid-cols-3">
+          {/* 1. O'rganish */}
+          <button
+            type="button"
+            onClick={() => scrollToSection("course-promo")}
+            className="group flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-red-200 bg-white px-5 py-5 text-slate-950 shadow-md transition hover:-translate-y-1 hover:border-red-600 hover:shadow-xl"
+          >
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-red-700 transition group-hover:bg-red-700 group-hover:text-white">
+              <GraduationCap className="h-6 w-6" />
+            </span>
+            <strong className="text-base font-black">O‘rganish</strong>
+            <span className="text-xs font-semibold text-slate-500">4 mln + $5K • 3 mln + $20</span>
+          </button>
 
-                <div className="mt-4 rounded-xl border border-red-200 bg-white px-4 py-3 text-xs font-black text-red-800 shadow-sm sm:text-sm">
-                  {activeOffer.gift}
-                </div>
+          {/* 2. Prop hisob olish */}
+          <button
+            type="button"
+            onClick={() => scrollToSection("prop-promo")}
+            className="group flex flex-col items-center justify-center gap-2 rounded-2xl bg-gradient-to-br from-red-700 to-red-800 px-5 py-5 text-white shadow-xl shadow-red-700/25 transition hover:-translate-y-1 hover:from-red-800 hover:to-red-900"
+          >
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/20 text-amber-300">
+              <TrendingUp className="h-6 w-6" />
+            </span>
+            <strong className="text-base font-black">Prop hisob olish</strong>
+            <span className="text-xs font-semibold text-red-100">1+1 Aksiya • Real Lite sovg‘a</span>
+          </button>
 
-                <button
-                  type="button"
-                  onClick={() => openOffer(activeOffer.id)}
-                  className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-red-700 px-6 py-4 text-base font-black text-white shadow-lg shadow-red-700/25 transition hover:-translate-y-0.5 hover:bg-red-800"
-                >
-                  <span>Hoziroq band qilish</span>
-                  <ArrowRight className="h-5 w-5" />
-                </button>
-              </div>
-
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-4">
-                <div className="flex items-center gap-3">
-                  <Image
-                    src="/images/corporate/hero-sardorbek.webp"
-                    alt="Sardorbek Vaisov"
-                    width={48}
-                    height={48}
-                    className="h-11 w-11 rounded-full border-2 border-red-600 object-cover"
-                  />
-                  <div>
-                    <strong className="block text-sm font-black text-slate-950">Sardorbek Vaisov</strong>
-                    <span className="block text-xs text-slate-500">Xorazm Forex asoschisi • Urganch</span>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4 text-xs font-bold text-slate-700">
-                  <span className="flex items-center gap-1">
-                    <CheckCircle2 className="h-4 w-4 text-red-700" />
-                    14-sanada Payout
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <ShieldCheck className="h-4 w-4 text-red-700" />
-                    Real ofis
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
+          {/* 3. Yangi yil sovg'asini yutib olish -> Telegram bot (ishlab chiqilmoqda) */}
+          <button
+            type="button"
+            onClick={() => setBotModalOpen(true)}
+            className="group relative flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-amber-300 bg-gradient-to-br from-amber-50 to-white px-5 py-5 text-slate-950 shadow-md transition hover:-translate-y-1 hover:border-amber-500 hover:shadow-xl"
+          >
+            <span className="absolute -top-2.5 right-3 rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-black uppercase text-slate-950 shadow-sm">
+              Ishlab chiqilmoqda
+            </span>
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-100 text-red-700 transition group-hover:bg-amber-400 group-hover:text-slate-950">
+              <Gift className="h-6 w-6" />
+            </span>
+            <strong className="text-sm font-black leading-tight sm:text-base">
+              Yangi yil sovg‘asini yutib olish »
+            </strong>
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
+              <Bot className="h-3.5 w-3.5 text-red-700" />
+              Telegram bot orqali
+            </span>
+          </button>
         </div>
       </div>
+
+      {/* Telegram Bot "Hozircha ishlab chiqilmoqda" Modal */}
+      {botModalOpen && (
+        <div
+          className="modal-backdrop fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+          onMouseDown={(event) => event.target === event.currentTarget && setBotModalOpen(false)}
+        >
+          <div className="modal-card w-full max-w-md rounded-3xl bg-white p-6 text-center shadow-2xl">
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => setBotModalOpen(false)}
+                aria-label="Yopish"
+                className="rounded-full border border-slate-200 p-2 text-slate-500 hover:bg-red-50 hover:text-red-700"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-red-700">
+              <Bot className="h-8 w-8" />
+            </div>
+            <span className="mt-4 inline-block rounded-full bg-amber-100 px-3 py-1 text-[11px] font-black uppercase text-amber-900">
+              Hozircha ishlab chiqilmoqda
+            </span>
+            <h2 className="mt-3 text-xl font-black text-slate-950">
+              Yangi yil sovg‘a Telegram boti tez kunda ishga tushadi! 🎁
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              Bot ishga tushishi bilan birinchilardan bo‘lib xabardor bo‘lish uchun rasmiy Telegram kanalimizga obuna
+              bo‘ling.
+            </p>
+            <div className="mt-6 flex flex-col gap-2.5">
+              <a
+                href={siteContacts.telegramChannel}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-700 px-5 py-3.5 text-sm font-black text-white transition hover:bg-red-800"
+              >
+                <Send className="h-4 w-4" />
+                <span>@thexorazmforex kanaliga o‘tish</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <button
+                type="button"
+                onClick={() => setBotModalOpen(false)}
+                className="rounded-xl border border-slate-200 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"
+              >
+                Yopish
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

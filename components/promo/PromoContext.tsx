@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { ArrowRight, Bot, Send, Sparkles, X } from "lucide-react"
 import { getOfferById, siteContacts, type DeepLinkProduct } from "@/lib/promo-data"
 import OrderModal from "./OrderModal"
+import WelcomePromoModal from "./WelcomePromoModal"
 
 type PromoContextValue = {
   activeProduct: DeepLinkProduct | null
@@ -31,6 +32,7 @@ export function usePromo() {
 export function PromoProvider({ children }: { children: ReactNode }) {
   const [activeProduct, setActiveProduct] = useState<DeepLinkProduct | null>(null)
   const [activeSection, setActiveSection] = useState<string>("top")
+  const [welcomeOpen, setWelcomeOpen] = useState(false)
   const [botModalOpen, setBotModalOpen] = useState(false)
   const [highlightedOfferId, setHighlightedOfferId] = useState<string | null>(null)
   const [autoClickingOfferId, setAutoClickingOfferId] = useState<string | null>(null)
@@ -138,6 +140,11 @@ export function PromoProvider({ children }: { children: ReactNode }) {
       }, 220)
       return () => window.clearTimeout(timer)
     }
+
+    const welcomeTimer = window.setTimeout(() => {
+      setWelcomeOpen(true)
+    }, 380)
+    return () => window.clearTimeout(welcomeTimer)
   }, [flashElement])
 
   return (
@@ -157,6 +164,12 @@ export function PromoProvider({ children }: { children: ReactNode }) {
     >
       {children}
       <OrderModal product={activeProduct} onClose={closeOrder} />
+      <WelcomePromoModal
+        open={welcomeOpen && !activeProduct && !botModalOpen}
+        onClose={() => setWelcomeOpen(false)}
+        onSelectOffer={openOffer}
+        onJumpSection={scrollToSection}
+      />
 
       {/* Grand New Year Telegram Bot Modal */}
       {botModalOpen && (
@@ -175,7 +188,7 @@ export function PromoProvider({ children }: { children: ReactNode }) {
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-400/40 bg-gradient-to-br from-amber-500/25 to-red-600/25 text-amber-300">
+            <div className="pop-enter mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-400/40 bg-gradient-to-br from-amber-500/25 to-red-600/25 text-amber-300">
               <Bot className="h-8 w-8" />
             </div>
             <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/15 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-amber-300">

@@ -234,8 +234,8 @@ export default function OrderModal({ product, onClose }: Props) {
         </div>
 
         {step === "success" ? (
-          <div className="px-6 py-12 text-center md:px-10">
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-amber-400/40 bg-amber-400/15 text-amber-300">
+          <div key="success" className="step-enter px-6 py-12 text-center md:px-10">
+            <div className="pop-enter mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-amber-400/40 bg-amber-400/15 text-amber-300">
               <Check className="h-8 w-8" />
             </div>
             <h3 className="font-display text-2xl font-black text-white">Buyurtmangiz qabul qilindi!</h3>
@@ -305,7 +305,7 @@ export default function OrderModal({ product, onClose }: Props) {
             </div>
 
             {step === "details" && (
-              <>
+              <div key="details" className="step-enter space-y-5">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="space-y-2 text-xs font-bold uppercase tracking-wider text-stone-300">
                     Ism va familiya
@@ -391,7 +391,7 @@ export default function OrderModal({ product, onClose }: Props) {
                 )}
 
                 {method === "cash" && product.kind === "course" && (
-                  <label className="block space-y-2 text-xs font-bold uppercase tracking-wider text-stone-300">
+                  <label className="step-enter block space-y-2 text-xs font-bold uppercase tracking-wider text-stone-300">
                     Qulay tashrif vaqti
                     <input
                       value={visitTime}
@@ -422,7 +422,7 @@ export default function OrderModal({ product, onClose }: Props) {
                 </label>
 
                 {error && (
-                  <p role="alert" className="rounded-xl border border-red-500/40 bg-red-950/70 p-3 text-xs font-semibold text-red-200">
+                  <p role="alert" className="step-enter rounded-xl border border-red-500/40 bg-red-950/70 p-3 text-xs font-semibold text-red-200">
                     {error}
                   </p>
                 )}
@@ -449,11 +449,11 @@ export default function OrderModal({ product, onClose }: Props) {
                     To‘lovga o‘tish
                   </button>
                 )}
-              </>
+              </div>
             )}
 
             {step === "payment" && (
-              <>
+              <div key="payment" className="step-enter space-y-5">
                 <div className="grid grid-cols-2 gap-3">
                   {(Object.keys(cards) as Array<keyof typeof cards>).map((key) => (
                     <button
@@ -530,7 +530,7 @@ export default function OrderModal({ product, onClose }: Props) {
                     Tasdiqlash
                   </button>
                 </div>
-              </>
+              </div>
             )}
           </form>
         )}
@@ -538,10 +538,10 @@ export default function OrderModal({ product, onClose }: Props) {
 
       {showOferta && (
         <div
-          className="fixed inset-0 z-[130] flex items-center justify-center bg-black/80 p-4"
+          className="modal-backdrop fixed inset-0 z-[130] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
           onMouseDown={(event) => event.target === event.currentTarget && setShowOferta(false)}
         >
-          <div className="gala-card-gold max-h-[82vh] w-full max-w-lg overflow-y-auto rounded-3xl p-6 text-white">
+          <div className="modal-card gala-card-gold max-h-[82vh] w-full max-w-lg overflow-y-auto rounded-3xl p-6 text-white">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <h3 className="font-display text-lg font-black text-amber-300">Ommaviy oferta va aksiya shartlari</h3>
               <button

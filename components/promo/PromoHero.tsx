@@ -1,28 +1,17 @@
 "use client"
 
 import Image from "next/image"
-import {
-  ArrowRight,
-  Bot,
-  Calendar,
-  CheckCircle2,
-  Crown,
-  Gift,
-  GraduationCap,
-  Send,
-  Sparkles,
-  TrendingUp,
-} from "lucide-react"
-import { grandFeaturesBar, siteContacts } from "@/lib/promo-data"
+import { ArrowRight, Bot, Crown, Flame, Gift, GraduationCap, Sparkles, TrendingUp } from "lucide-react"
 import CountdownTimer from "./CountdownTimer"
 import { usePromo } from "./PromoContext"
+import Reveal from "./Reveal"
 
 export default function PromoHero() {
-  const { scrollToSection, openBotModal } = usePromo()
+  const { scrollToSection, openOffer, openBotModal } = usePromo()
 
   return (
-    <section className="relative overflow-hidden pb-10 pt-20 sm:pt-24">
-      {/* Photorealistic Illuminated Festive Pine Trees Grounded at Bottom Left & Right (All Screens including Mobile) */}
+    <section id="top" className="relative overflow-hidden pb-6 pt-20 sm:pb-8 sm:pt-24">
+      {/* Photorealistic Grounded Festive Pine Trees Left & Right */}
       <div
         className="pointer-events-none fixed -bottom-16 left-0 z-[1] h-[62vh] w-40 select-none opacity-40 blur-[1.5px] mix-blend-lighten sm:h-[70vh] sm:w-48 lg:-bottom-20 lg:h-[82vh] lg:w-56 lg:opacity-85 lg:blur-0 xl:w-64 2xl:w-72"
         style={{
@@ -68,313 +57,188 @@ export default function PromoHero() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        {/* TOP HERO BANNER STAGE */}
-        <div className="relative overflow-hidden rounded-3xl border border-amber-400/25 bg-gradient-to-br from-[#19090d] via-[#100609] to-[#1a0a0d] p-5 shadow-2xl sm:p-8 lg:p-10">
-
-          {/* Background Blended Prize Visual */}
-          <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[62%] lg:block">
+        {/* COMPACT TOP BANNER: HEADLINE + COUNTDOWN */}
+        <Reveal immediate delay={40} variant="zoom">
+        <div className="relative overflow-hidden rounded-3xl border border-amber-400/25 bg-gradient-to-br from-[#19090d] via-[#100609] to-[#1a0a0d] p-5 shadow-2xl sm:p-7">
+          <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[46%] lg:block">
             <Image
               src="/images/grand-hero-visual.jpg"
-              alt="XF Grand New Year Sovg‘alar"
+              alt="Xorazm Forex Yangi Yil Aksiyasi"
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 62vw"
-              className="object-cover object-center opacity-85"
+              sizes="46vw"
+              className="object-cover object-center opacity-50"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#16080b] via-[#16080b]/60 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#100609] via-transparent to-[#100609]/40" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#16080b] via-[#16080b]/75 to-transparent" />
           </div>
 
-          <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1.15fr_.85fr]">
-            {/* Left Copy */}
+          <div className="relative z-10 grid items-center gap-5 lg:grid-cols-[1.2fr_.8fr]">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/45 bg-gradient-to-r from-red-950/90 to-amber-950/60 px-4 py-1.5 text-xs font-black uppercase tracking-[0.18em] text-amber-300 shadow-lg">
+              <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/45 bg-red-950/80 px-3.5 py-1 text-[11px] font-black uppercase tracking-[0.18em] text-amber-300">
                 <Sparkles className="h-3.5 w-3.5 text-amber-400" />
-                <span>🎄 XF GRAND NEW YEAR 🎁</span>
+                <span>🎄 Yangi Yil Aksiyasi • 31-dekabrgacha</span>
               </div>
 
-              <h1 className="font-display mt-4 text-4xl font-black uppercase leading-[1.02] tracking-tight sm:text-5xl lg:text-[56px]">
-                <span className="gold-text block">YANGI YIL —</span>
-                <span className="gold-text block">3 KATTA IMKONIYAT!</span>
+              <h1 className="font-display mt-3 text-3xl font-black uppercase leading-[1.04] tracking-tight sm:text-5xl">
+                <span className="gold-text">1+1 PROP</span>{" "}
+                <span className="text-white">VA SOVG‘ALI KURSLAR</span>
               </h1>
 
-              <p className="mt-4 max-w-xl text-sm font-semibold leading-6 text-stone-200 sm:text-base">
-                O‘qish • Prop (1+1) • Katta sovg‘alar va faol o‘yin!{" "}
-                <span className="text-amber-300">
-                  Bos. Coin yig‘. Savdo qil. Reytingda g‘olib bo‘l. Sovg‘alar yut!
-                </span>
+              <p className="mt-2.5 text-sm font-semibold text-stone-300 sm:text-base">
+                O‘qishga chegirma + bepul Prop hisob yoki 1 ta Prop olib 2-hisobni sovg‘aga oling.
               </p>
-
-              {/* Hero CTAs */}
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={openBotModal}
-                  className="ruby-btn inline-flex items-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-black transition"
-                >
-                  <Send className="h-4 w-4" />
-                  <span>Aksiyada qatnashish (Telegram Bot)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("prop-promo")}
-                  className="inline-flex items-center gap-2 rounded-xl border border-amber-400/35 bg-black/50 px-5 py-3.5 text-sm font-bold text-amber-200 backdrop-blur transition hover:border-amber-400 hover:bg-amber-400/15"
-                >
-                  <span>1+1 Prop &amp; Kurslar</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              </div>
             </div>
 
-            {/* Right Grand Finale Box */}
-            <div className="lg:ml-auto lg:max-w-xs">
-              <div className="relative mb-5 h-48 w-full overflow-hidden rounded-2xl border border-amber-400/25 lg:hidden">
-                <Image
-                  src="/images/grand-hero-visual.jpg"
-                  alt="XF Grand New Year Sovg‘alar"
-                  fill
-                  priority
-                  className="object-cover object-center"
-                />
-              </div>
-
-              <div className="gala-card-gold rounded-2xl p-5">
-                <div className="flex items-center gap-3 border-b border-amber-400/25 pb-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300">
-                    <Calendar className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <span className="block text-[10px] font-black uppercase tracking-[0.2em] text-amber-300">
-                      GRAND FINALE
-                    </span>
-                    <strong className="font-display block text-base font-black text-white">
-                      31 DEKABR, 2026
-                    </strong>
-                    <span className="text-xs font-semibold text-stone-300">soat 12:00</span>
-                  </div>
-                </div>
-                <ul className="mt-3.5 space-y-2 text-xs font-bold text-stone-200">
-                  {[
-                    "Real sovg‘alar (yetkazib berish)",
-                    "Leaderboard g‘oliblari",
-                    "Random yutuqlar (har kuni)",
-                    "Jonli efirda aniqlanadi!",
-                  ].map((item) => (
-                    <li key={item} className="flex items-center gap-2">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-amber-400" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div className="lg:ml-auto lg:w-full lg:max-w-md">
+              <CountdownTimer variant="gala" />
             </div>
           </div>
         </div>
+        </Reveal>
 
-        {/* 6 HORIZONTAL FEATURE PILLS */}
-        <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-          {grandFeaturesBar.map((item) => (
-            <button
-              key={item.title}
-              type="button"
-              onClick={() => scrollToSection(item.target)}
-              className="flex flex-col items-start rounded-xl border border-amber-400/20 bg-[#17090d]/90 px-3.5 py-2.5 text-left transition hover:border-amber-400/60 hover:bg-[#240e14]"
-            >
-              <span className="text-xs font-black text-amber-200">{item.title}</span>
-              <span className="mt-0.5 text-[11px] font-medium text-stone-400">{item.sub}</span>
-            </button>
-          ))}
-        </div>
-
-        {/* 3 BIG OPPORTUNITY CARDS */}
-        <div className="mt-5 grid gap-4 lg:grid-cols-3">
-          {/* 01. XF Academy */}
-          <div className="gala-card flex flex-col justify-between rounded-2xl p-5">
+        {/* INSTANT JUMP PROMO CARDS — VISIBLE RIGHT ON ENTRY */}
+        <div className="mt-4 grid gap-4 lg:grid-cols-3">
+          {/* 1. O'qish 4 mln + $5 000 Prop */}
+          <Reveal immediate delay={140} className="h-full">
+          <div className="gala-card flex h-full flex-col justify-between rounded-2xl p-5">
             <div>
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-red-600 text-xs font-black text-white">
-                    1
-                  </span>
-                  <div>
-                    <h2 className="font-display flex items-center gap-1.5 text-base font-black text-white sm:text-lg">
-                      <GraduationCap className="h-5 w-5 text-amber-400" />
-                      XF Academy — O‘qish
-                    </h2>
-                    <p className="text-[11px] text-stone-400">Online + Offline • START / ZETA / PRO</p>
-                  </div>
-                </div>
-                <span className="shrink-0 rounded-full bg-red-600 px-2.5 py-1 text-[10px] font-black text-white">
-                  Yangi yil aksiyasi!
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-2.5 py-1 text-[11px] font-black text-amber-300">
+                  <GraduationCap className="h-3.5 w-3.5" />
+                  O‘QISH • HIT
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-1 text-[11px] font-black text-white">
+                  <Flame className="h-3 w-3 text-amber-300" />4 joy qoldi
                 </span>
               </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-2.5">
-                <div className="rounded-xl border border-white/10 bg-black/35 p-3">
-                  <strong className="block text-xs font-black text-amber-300">4 mln + $5 000 Prop</strong>
-                  <p className="mt-1 text-[11px] leading-4 text-stone-300">
-                    6 mln o‘rniga 4 mln + $5 000 prop hisob sovg‘a
-                  </p>
-                </div>
-                <div className="rounded-xl border border-white/10 bg-black/35 p-3">
-                  <strong className="block text-xs font-black text-amber-300">21 yoshgacha -50%</strong>
-                  <p className="mt-1 text-[11px] leading-4 text-stone-300">
-                    3 mln so‘m + $20 real depozit sovg‘a 🎁
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-400/20 bg-amber-400/5 px-3 py-2 text-xs">
-                <span className="font-bold text-stone-300">Kurslar:</span>
-                <span className="font-black tracking-wide text-amber-300">START | ZETA | PRO</span>
-              </div>
+              <h2 className="font-display mt-3 text-xl font-black text-white">
+                Kurs + <span className="text-amber-300">$5 000 Prop</span>
+              </h2>
+              <p className="mt-1 text-xs font-bold text-stone-300">
+                <span className="text-lg font-black text-amber-300">4 000 000 so‘m</span>{" "}
+                <span className="text-stone-500 line-through">6 mln</span> • $5 000 hisob sovg‘a 🎁
+              </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => scrollToSection("course-promo")}
-              className="gold-btn mt-4 flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-black transition"
-            >
-              <span>Kurslarni ko‘rish</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
+            <div className="mt-4 flex gap-2">
+              <button
+                type="button"
+                onClick={() => openOffer("ny-start-prop")}
+                className="gold-btn flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-black transition sm:text-sm"
+              >
+                <span>Joy band qilish</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection("course-promo")}
+                className="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-bold text-stone-200 transition hover:border-amber-400/50 hover:text-white"
+              >
+                Batafsil
+              </button>
+            </div>
           </div>
+          </Reveal>
 
-          {/* 02. PROPTRADING.UZ — 1+1 */}
-          <div className="gala-card flex flex-col justify-between rounded-2xl p-5">
+          {/* 2. 21 yoshgacha -50% */}
+          <Reveal immediate delay={230} className="h-full">
+          <div className="gala-card flex h-full flex-col justify-between rounded-2xl p-5">
             <div>
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-red-600 text-xs font-black text-white">
-                    2
-                  </span>
-                  <div>
-                    <h2 className="font-display flex items-center gap-1.5 text-base font-black text-white sm:text-lg">
-                      <TrendingUp className="h-5 w-5 text-amber-400" />
-                      PROPTRADING.UZ — 1+1
-                    </h2>
-                    <p className="text-[11px] text-stone-400">Haqiqiy treyderlar uchun katta kapital!</p>
-                  </div>
-                </div>
-                <span className="shrink-0 rounded-full bg-red-600 px-2.5 py-1 text-[10px] font-black text-white">
-                  1+1 Aksiya!
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-2.5 py-1 text-[11px] font-black text-amber-300">
+                  <Gift className="h-3.5 w-3.5" />
+                  21 YOSHGACHA • -50%
+                </span>
+                <span className="rounded-full bg-red-600 px-2.5 py-1 text-[11px] font-black text-white">
+                  5 joy qoldi
                 </span>
               </div>
 
-              <div className="mt-4 flex items-center gap-2">
-                <div className="flex-1 rounded-xl border border-white/15 bg-black/40 p-3 text-center">
-                  <strong className="block text-xs font-black text-white">1 ta Imtihonli</strong>
-                  <span className="text-[11px] text-stone-300">hisob sotib oling</span>
-                </div>
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-red-600 text-sm font-black text-white shadow">
-                  +
+              <h2 className="font-display mt-3 text-xl font-black text-white">
+                Yoshlar + <span className="text-amber-300">$20 Depozit</span>
+              </h2>
+              <p className="mt-1 text-xs font-bold text-stone-300">
+                <span className="text-lg font-black text-amber-300">3 000 000 so‘m</span>{" "}
+                <span className="text-stone-500 line-through">6 mln</span> • $20 real hisobga 🎁
+              </p>
+            </div>
+
+            <div className="mt-4 flex gap-2">
+              <button
+                type="button"
+                onClick={() => openOffer("ny-youth-50")}
+                className="gold-btn flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-black transition sm:text-sm"
+              >
+                <span>Joy band qilish</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection("course-promo")}
+                className="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs font-bold text-stone-200 transition hover:border-amber-400/50 hover:text-white"
+              >
+                Batafsil
+              </button>
+            </div>
+          </div>
+          </Reveal>
+
+          {/* 3. Prop 1+1 */}
+          <Reveal immediate delay={320} className="h-full">
+          <div className="gala-card-gold flex h-full flex-col justify-between rounded-2xl p-5">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-red-600 px-2.5 py-1 text-[11px] font-black text-white">
+                  <TrendingUp className="h-3.5 w-3.5" />
+                  PROPTRADING • 1+1
                 </span>
-                <div className="flex-1 rounded-xl border border-amber-400/45 bg-amber-400/10 p-3 text-center">
-                  <strong className="flex items-center justify-center gap-1 text-xs font-black text-amber-300">
-                    <Crown className="h-3.5 w-3.5" />1 ta Real Lite
-                  </strong>
-                  <span className="text-[11px] font-extrabold text-amber-200">BEPUL SOVG‘A!</span>
-                </div>
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-1 text-[10px] font-black text-stone-950">
+                  <Crown className="h-3 w-3" />
+                  REAL LITE SOVG‘A
+                </span>
               </div>
 
-              <div className="mt-3 grid grid-cols-3 gap-2 text-center text-[11px] font-semibold text-stone-300">
-                <div className="rounded-lg bg-white/5 px-2 py-1.5">$2.5K – $100K</div>
-                <div className="rounded-lg bg-white/5 px-2 py-1.5">10 daqiqada</div>
-                <div className="rounded-lg bg-white/5 px-2 py-1.5">14-sana Payout</div>
-              </div>
+              <h2 className="font-display mt-3 text-xl font-black text-white">
+                1 ta oling — <span className="text-amber-300">2-si BEPUL!</span>
+              </h2>
+              <p className="mt-1 text-xs font-bold text-stone-200">
+                $2 500 – $100 000 • <span className="text-amber-300">530 000 so‘mdan</span> • 10 daqiqada
+              </p>
             </div>
 
             <button
               type="button"
               onClick={() => scrollToSection("prop-promo")}
-              className="gold-btn mt-4 flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-black transition"
+              className="ruby-btn mt-4 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-black transition sm:text-sm"
             >
-              <span>Prop aksiyasida qatnashish</span>
+              <span>1+1 Narxlarni ko‘rish</span>
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>
-
-          {/* 03. XF Grand New Year */}
-          <div className="gala-card flex flex-col justify-between rounded-2xl p-5">
-            <div>
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-red-600 text-xs font-black text-white">
-                    3
-                  </span>
-                  <div>
-                    <h2 className="font-display flex items-center gap-1.5 text-base font-black text-white sm:text-lg">
-                      <Gift className="h-5 w-5 text-amber-400" />
-                      XF Grand New Year
-                    </h2>
-                    <p className="text-[11px] text-stone-400">Tapalka • Faollik • Leaderboard • Random</p>
-                  </div>
-                </div>
-                <span className="shrink-0 rounded-full border border-amber-400/50 bg-amber-400/15 px-2.5 py-1 text-[10px] font-black text-amber-300">
-                  Bot tez kunda
-                </span>
-              </div>
-
-              <ul className="mt-4 space-y-2 text-xs font-bold text-stone-200">
-                {[
-                  "Tap qilib Coin yig‘ing & Daily Tickets oling",
-                  "Do‘stlaringizni taklif qiling (Referral)",
-                  "Alpari Corner hamkorlik moduli & Trading reyting",
-                  "Kunlik Random va 31-dekabr sovg‘alarini yuting!",
-                ].map((line) => (
-                  <li key={line} className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
-                    <span>{line}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <button
-              type="button"
-              onClick={openBotModal}
-              className="gold-btn mt-4 flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-black transition"
-            >
-              <span>Aksiyada ishtirok etish (Bot)</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
+          </Reveal>
         </div>
 
-        {/* COUNTDOWN + HONEST BOT LAUNCH CARD (No fake live stats!) */}
-        <div className="mt-5 grid gap-4 lg:grid-cols-[.95fr_1.45fr]">
-          <CountdownTimer variant="gala" />
-
-          <div className="gala-card-gold flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
-            <div className="flex items-start gap-3.5">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amber-400/40 bg-amber-400/15 text-amber-300">
-                <Bot className="h-6 w-6" />
-              </span>
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/10 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-300">
-                  Hozircha ishlab chiqilmoqda
-                </span>
-                <h3 className="font-display mt-1.5 text-base font-black text-white sm:text-lg">
-                  Grand New Year Telegram Bot tez kunda ishga tushadi!
-                </h3>
-                <p className="mt-1 text-xs leading-5 text-stone-300">
-                  Bot ochilishi bilan jonli statistika, biletlar va reyting avtomatik ishga tushadi. E’lonni o‘tkazib
-                  yubormaslik uchun kanalimizga qo‘shiling.
-                </p>
-              </div>
-            </div>
-
-            <a
-              href={siteContacts.telegramChannel}
-              target="_blank"
-              rel="noreferrer"
-              className="ruby-btn inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-xs font-black transition"
-            >
-              <Send className="h-3.5 w-3.5" />
-              <span>@thexorazmforex</span>
-            </a>
+        {/* QUIET 1-LINE SECONDARY STRIP FOR UPCOMING GIVEAWAY BOT */}
+        <Reveal immediate delay={400}>
+        <div className="mt-3 flex flex-col items-start justify-between gap-2 rounded-2xl border border-white/10 bg-[#14070b]/85 px-4 py-2.5 text-xs sm:flex-row sm:items-center">
+          <div className="flex items-center gap-2 text-stone-300">
+            <Bot className="h-4 w-4 shrink-0 text-amber-400" />
+            <span>
+              <strong className="text-white">Sovg‘ali Telegram Bot</strong> — hozircha ishlab chiqilmoqda (31-dekabr
+              Grand Finale)
+            </span>
           </div>
+          <button
+            type="button"
+            onClick={openBotModal}
+            className="inline-flex shrink-0 items-center gap-1 font-bold text-amber-300 transition hover:text-amber-200"
+          >
+            <span>Xabardor bo‘lish</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
         </div>
+        </Reveal>
       </div>
     </section>
   )

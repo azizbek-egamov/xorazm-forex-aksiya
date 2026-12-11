@@ -28,9 +28,9 @@ export default function SectionShareButton({
       type="button"
       onClick={handleCopy}
       title={`#${sectionId} bo‘limi havolasini nusxalash`}
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold transition ${
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold transition-all duration-200 active:scale-95 ${
         copied
-          ? "border-amber-400 bg-amber-400 text-stone-950"
+          ? "scale-105 border-amber-400 bg-amber-400 text-stone-950"
           : "border-white/15 bg-white/5 text-stone-300 hover:border-amber-400/50 hover:text-amber-300"
       }`}
     >

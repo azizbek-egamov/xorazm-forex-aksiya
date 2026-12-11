@@ -3,17 +3,19 @@
 import Image from "next/image"
 import { Clock3, Instagram, MapPin, Phone, Send, Youtube } from "lucide-react"
 import { siteContacts } from "@/lib/promo-data"
+import Reveal from "./Reveal"
 import SectionShareButton from "./SectionShareButton"
 
 export default function PromoFooter() {
   return (
     <footer
       id="contact"
-      className="relative z-10 scroll-mt-20 border-t border-red-500/20 bg-[#0d0507] pb-24 pt-12 text-white sm:pb-12"
+      className="relative z-10 scroll-mt-20 border-t border-red-500/20 bg-[#0d0507] pb-24 pt-8 text-white sm:pb-8"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <div data-spotlight className="rounded-3xl p-2 sm:p-4">
-        <div className="grid gap-8 border-b border-white/10 pb-10 md:grid-cols-3">
+        <div data-spotlight className="rounded-[32px] p-4 sm:rounded-[38px] sm:p-6">
+        <div className="grid gap-6 border-b border-white/10 pb-7 md:grid-cols-3">
+          <Reveal delay={0}>
           <div>
             <div className="flex items-center gap-3">
               <Image
@@ -39,7 +41,9 @@ export default function PromoFooter() {
               <span>{siteContacts.workHours}</span>
             </p>
           </div>
+          </Reveal>
 
+          <Reveal delay={100}>
           <div>
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-xs font-black uppercase tracking-wider text-amber-300">Tezkor aloqa</h3>
@@ -71,7 +75,9 @@ export default function PromoFooter() {
               ))}
             </div>
           </div>
+          </Reveal>
 
+          <Reveal delay={200}>
           <div>
             <h3 className="text-xs font-black uppercase tracking-wider text-amber-300">Telegram &amp; Ijtimoiy tarmoqlar</h3>
             <a
@@ -114,6 +120,7 @@ export default function PromoFooter() {
               </a>
             </div>
           </div>
+          </Reveal>
         </div>
 
         <div className="flex flex-col justify-between gap-3 pt-6 text-xs text-stone-500 sm:flex-row">

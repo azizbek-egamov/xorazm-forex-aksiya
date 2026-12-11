@@ -17,6 +17,12 @@ const cards = {
   visa: { label: "Visa", number: "4916 9903 2213 1886", holder: "Xxx" },
 } as const
 
+const COURSE_REGULAR_PRICE = 6_000_000
+const COURSE_STANDARD_PROMO_PRICE = 4_000_000
+const COURSE_YOUTH_PRICE = 3_000_000
+const COURSE_STANDARD_GIFT = "$5 000 lik PROP HISOB SOVG‘A"
+const COURSE_YOUTH_GIFT = "$20 REAL SAVDO DEPOZITI SOVG‘A"
+
 function calculateAge(birthDateStr: string): number | null {
   if (!birthDateStr) return null
   const birth = new Date(birthDateStr)
@@ -36,6 +42,7 @@ export default function OrderModal({ product, onClose }: Props) {
   const [card, setCard] = useState<keyof typeof cards>("uzcard")
   const [name, setName] = useState("")
   const [phone, setPhone] = useState("")
+  const [isUnder21, setIsUnder21] = useState(false)
   const [birthDate, setBirthDate] = useState("")
   const [visitTime, setVisitTime] = useState("")
   const [receipt, setReceipt] = useState<File | null>(null)
@@ -47,9 +54,35 @@ export default function OrderModal({ product, onClose }: Props) {
   const [copiedLink, setCopiedLink] = useState(false)
   const [shareUrl, setShareUrl] = useState("")
 
-  const total = useMemo(() => (product ? product.price + (product.serviceFee ?? 0) : 0), [product])
+  const isCourse = product?.kind === "course"
+  const effectivePrice = useMemo(() => {
+    if (!product) return 0
+    if (product.kind === "course") {
+      return isUnder21 ? COURSE_YOUTH_PRICE : COURSE_STANDARD_PROMO_PRICE
+    }
+    return product.price
+  }, [product, isUnder21])
+
+  const effectiveGift = useMemo(() => {
+    if (!product) return ""
+    if (product.kind === "course") {
+      return isUnder21 ? COURSE_YOUTH_GIFT : COURSE_STANDARD_GIFT
+    }
+    return product.giftText
+  }, [product, isUnder21])
+
+  const effectiveTitle = useMemo(() => {
+    if (!product) return ""
+    if (product.kind === "course") {
+      return isUnder21 ? "YOSHLAR PAKETI (21 yoshgacha -50%)" : "TREYDING KURSI + $5 000 PROP"
+    }
+    return product.title
+  }, [product, isUnder21])
+
+  const needsAgeCheck = Boolean(isCourse && isUnder21)
+  const total = useMemo(() => (product ? effectivePrice + (product.serviceFee ?? 0) : 0), [product, effectivePrice])
   const age = useMemo(() => calculateAge(birthDate), [birthDate])
-  const ageInvalid = Boolean(product?.requireAgeCheck && birthDate && (age === null || age < 14 || age > 21))
+  const ageInvalid = Boolean(needsAgeCheck && birthDate && (age === null || age < 12 || age > 21))
 
   useEffect(() => {
     if (!product) return
@@ -75,6 +108,7 @@ export default function OrderModal({ product, onClose }: Props) {
       setMethod("online")
       setName("")
       setPhone("")
+      setIsUnder21(false)
       setBirthDate("")
       setVisitTime("")
       setReceipt(null)
@@ -82,6 +116,9 @@ export default function OrderModal({ product, onClose }: Props) {
       setShowOferta(false)
       setError("")
       setCopiedLink(false)
+    } else {
+      setIsUnder21(Boolean(product.requireAgeCheck))
+      setBirthDate("")
     }
   }, [product])
 
@@ -108,14 +145,14 @@ export default function OrderModal({ product, onClose }: Props) {
 
   const canProceedDetails =
     Boolean(name.trim() && phone.trim() && accepted) &&
-    (!product.requireAgeCheck || (Boolean(birthDate) && !ageInvalid))
+    (!needsAgeCheck || (Boolean(birthDate) && !ageInvalid))
 
   const submitCashOrder = async () => {
     const details = [
-      `Aksiya: ${product.title}`,
-      `Sovg'a: ${product.giftText}`,
-      `Narx: ${formatPrice(total)}`,
-      product.requireAgeCheck ? `Tug'ilgan sana: ${birthDate}` : "",
+      `Aksiya: ${effectiveTitle}`,
+      `Sovg'a: ${effectiveGift}`,
+      `Narx: ${formatPrice(total)}${needsAgeCheck ? " (6 000 000 so'mdan 50% chegirma — 21 yoshgacha)" : ""}`,
+      needsAgeCheck ? `Tug'ilgan sana: ${birthDate}` : "",
       `To'lov: markazda naqd (joy band qilish)`,
       `Tashrif vaqti: ${visitTime || "Operator bilan kelishiladi"}`,
     ]
@@ -140,11 +177,14 @@ export default function OrderModal({ product, onClose }: Props) {
     const body = new FormData()
     body.append(
       "courseName",
-      `${product.kind === "prop" ? "1+1 PROP AKSIYA" : "XF ACADEMY AKSIYA"}: ${product.title}${product.subtitle ? ` — ${product.subtitle}` : ""}`,
+      `${product.kind === "prop" ? "1+1 PROP AKSIYA" : "XF ACADEMY AKSIYA"}: ${effectiveTitle}${product.subtitle ? ` — ${product.subtitle}` : ""}`,
     )
-    body.append("coursePrice", `${formatPrice(total)} (${cards[card].label})`)
-    body.append("giftText", product.giftText)
-    if (product.requireAgeCheck && birthDate) {
+    body.append(
+      "coursePrice",
+      `${formatPrice(total)} (${cards[card].label})${needsAgeCheck ? " • 6 mlndan -50%" : ""}`,
+    )
+    body.append("giftText", effectiveGift)
+    if (needsAgeCheck && birthDate) {
       body.append("birthDate", birthDate)
     }
     body.append("fullName", name.trim())
@@ -204,7 +244,7 @@ export default function OrderModal({ product, onClose }: Props) {
               XF Grand New Year — Rasmiylashtirish
             </p>
             <h2 id="order-title" className="font-display text-xl font-black text-white md:text-2xl">
-              {product.title}
+              {effectiveTitle}
             </h2>
             {product.subtitle && <p className="mt-1 text-xs text-stone-400">{product.subtitle}</p>}
           </div>
@@ -284,9 +324,24 @@ export default function OrderModal({ product, onClose }: Props) {
           <form onSubmit={submit} className="space-y-5 p-5 md:p-7">
             {/* Summary Box */}
             <div className="rounded-2xl border border-amber-400/35 bg-black/40 p-5">
+              {isCourse && (
+                <div className="mb-2 flex items-center justify-between gap-4 text-xs">
+                  <span className="text-stone-400">Asl narxi</span>
+                  <div className="flex items-center gap-2">
+                    <span className="font-bold text-stone-400 line-through">
+                      {formatPrice(COURSE_REGULAR_PRICE)}
+                    </span>
+                    <span className="rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-black text-white">
+                      {isUnder21 ? "-50% (21 yoshgacha)" : "-2 mln chegirma"}
+                    </span>
+                  </div>
+                </div>
+              )}
               <div className="flex items-center justify-between gap-4">
                 <span className="text-sm text-stone-400">Aksiya narxi</span>
-                <strong className="text-lg text-white">{formatPrice(product.price)}</strong>
+                <strong key={effectivePrice} className="step-enter text-lg text-white">
+                  {formatPrice(effectivePrice)}
+                </strong>
               </div>
               {!!product.serviceFee && (
                 <div className="mt-2 flex items-center justify-between gap-4 text-sm">
@@ -294,13 +349,18 @@ export default function OrderModal({ product, onClose }: Props) {
                   <span className="font-semibold text-stone-200">{formatPrice(product.serviceFee)}</span>
                 </div>
               )}
-              <div className="mt-3 flex items-center gap-2 rounded-xl border border-amber-400/35 bg-amber-400/10 px-3.5 py-2.5 text-xs font-black text-amber-300">
+              <div
+                key={effectiveGift}
+                className="step-enter mt-3 flex items-center gap-2 rounded-xl border border-amber-400/35 bg-amber-400/10 px-3.5 py-2.5 text-xs font-black text-amber-300"
+              >
                 <Gift className="h-4 w-4 shrink-0 text-amber-400" />
-                <span>SOVG‘A: {product.giftText}</span>
+                <span>SOVG‘A: {effectiveGift}</span>
               </div>
               <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
                 <span className="font-bold text-stone-300">Jami to‘lov</span>
-                <strong className="font-display text-xl text-amber-300">{formatPrice(total)}</strong>
+                <strong key={total} className="step-enter font-display text-xl text-amber-300">
+                  {formatPrice(total)}
+                </strong>
               </div>
             </div>
 
@@ -330,26 +390,69 @@ export default function OrderModal({ product, onClose }: Props) {
                   </label>
                 </div>
 
-                {product.requireAgeCheck && (
-                  <div className="rounded-2xl border border-amber-400/35 bg-amber-400/10 p-4">
-                    <label className="block space-y-2 text-sm font-bold text-amber-200">
-                      <span className="flex items-center gap-2">
-                        <Calendar className="h-4 w-4 text-amber-400" />
-                        Tug‘ilgan sanangiz (21 yoshgacha 50% chegirma uchun) *
+                {isCourse && (
+                  <div
+                    className={`rounded-2xl border p-4 transition-all duration-300 ${
+                      isUnder21
+                        ? "border-amber-400/60 bg-amber-400/10"
+                        : "border-white/15 bg-black/35 hover:border-amber-400/35"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={isUnder21}
+                      onClick={() => setIsUnder21((v) => !v)}
+                      className="flex w-full items-center justify-between gap-3 text-left"
+                    >
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <strong className="text-sm font-black text-white">21 yoshdan kichikman</strong>
+                          <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-black text-stone-950">
+                            6 mln → 3 mln (-50%)
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs text-stone-300">
+                          {isUnder21
+                            ? "6 000 000 so‘mdan 50% chegirma qo‘llandi • 3 000 000 so‘m + $20 depozit"
+                            : "Tanlasangiz 6 mln so‘mdan 50% chegirma bilan 3 000 000 so‘m bo‘ladi"}
+                        </p>
+                      </div>
+                      <span
+                        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-200 ${
+                          isUnder21 ? "bg-amber-400" : "bg-white/20"
+                        }`}
+                      >
+                        <span
+                          className={`inline-block h-4 w-4 transform rounded-full bg-stone-950 shadow transition-transform duration-200 ${
+                            isUnder21 ? "translate-x-6" : "translate-x-1"
+                          }`}
+                        />
                       </span>
-                      <input
-                        type="date"
-                        required
-                        value={birthDate}
-                        onChange={(event) => setBirthDate(event.target.value)}
-                        className="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-2.5 text-sm font-normal text-white outline-none transition focus:border-amber-400"
-                      />
-                    </label>
-                    {ageInvalid && (
-                      <p className="mt-2 flex items-center gap-1.5 text-xs font-bold text-red-400">
-                        <ShieldAlert className="h-4 w-4 shrink-0" />
-                        Ushbu 50% chegirma faqat 14–21 yoshdagilar uchun amal qiladi.
-                      </p>
+                    </button>
+
+                    {isUnder21 && (
+                      <div className="step-enter mt-3.5 border-t border-amber-400/25 pt-3.5">
+                        <label className="block space-y-2 text-xs font-bold text-amber-200">
+                          <span className="flex items-center gap-2">
+                            <Calendar className="h-4 w-4 text-amber-400" />
+                            Tug‘ilgan sanangizni kiriting (pasport/ID bo‘yicha tekshiriladi) *
+                          </span>
+                          <input
+                            type="date"
+                            required
+                            value={birthDate}
+                            onChange={(event) => setBirthDate(event.target.value)}
+                            className="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-2.5 text-sm font-normal text-white outline-none transition focus:border-amber-400"
+                          />
+                        </label>
+                        {ageInvalid && (
+                          <p className="step-enter mt-2 flex items-center gap-1.5 text-xs font-bold text-red-400">
+                            <ShieldAlert className="h-4 w-4 shrink-0" />
+                            Ushbu 50% chegirma faqat 21 yoshgacha bo‘lganlar uchun amal qiladi.
+                          </p>
+                        )}
+                      </div>
                     )}
                   </div>
                 )}
